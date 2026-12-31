@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>المسجد النبوي 3D</title>
+    <style>
+      :root {
+        --bg-deep: #0b1914;
+        --bg-card: rgba(14, 31, 24, 0.84);
+        --gold: #d4af64;
+        --gold-bright: #ecd08b;
+        --text-main: #f6f1e6;
+        --text-muted: #c9c1b0;
+        --border-gold: rgba(212, 175, 100, 0.35);
+        --target-size: 44px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100dvh;
+        background: var(--bg-deep);
+        color: var(--text-main);
+        font-family: 'Segoe UI', 'Geeza Pro', 'Tahoma', system-ui, sans-serif;
+        overflow: hidden;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+
+      #viewport {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100dvh;
+        display: block;
+        touch-action: none;
+      }
+
+      /* شاشة الدخول */
+      #entry-screen {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        display: grid;
+        place-items: center;
+        padding: max(1.25rem, env(safe-area-inset-top, 0px))
+          max(1.25rem, env(safe-area-inset-right, 0px))
+          max(1.25rem, env(safe-area-inset-bottom, 0px))
+          max(1.25rem, env(safe-area-inset-left, 0px));
+        background:
+          radial-gradient(circle at 50% 25%, rgba(28, 72, 53, 0.55), transparent 60%),
+          linear-gradient(160deg, rgba(8, 20, 15, 0.94), rgba(16, 26, 21, 0.9));
+        backdrop-filter: blur(10px);
+        transition: opacity 0.6s ease, visibility 0.6s ease;
+      }
+
+      #entry-screen.is-hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .entry-card {
+        width: min(100%, 440px);
+        padding: clamp(1.75rem, 5vw, 2.75rem);
+        border-radius: 22px;
+        background: var(--bg-card);
+        border: 1px solid var(--border-gold);
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+        text-align: center;
+      }
+
+      .entry-emblem {
+        width: 56px;
+        height: 56px;
+        margin: 0 auto 1.1rem;
+        border-radius: 50%;
+        border: 1px solid var(--border-gold);
+        display: grid;
+        place-items: center;
+        color: var(--gold-bright);
+        font-size: 1.5rem;
+        background: rgba(212, 175, 100, 0.1);
+      }
+
+      .entry-card h1 {
+        margin: 0 0 0.6rem;
+        font-size: clamp(1.75rem, 5vw, 2.35rem);
+        font-weight: 700;
+        color: var(--gold-bright);
+        text-wrap: balance;
+      }
+
+      .entry-card p {
+        margin: 0 0 1.65rem;
+        font-size: 0.98rem;
+        line-height: 1.75;
+        color: var(--text-muted);
+        text-wrap: pretty;
+      }
+
+      #start-btn {
+        width: 100%;
+        min-block-size: 52px;
+        padding: 0.85rem 1.75rem;
+        border: 1px solid rgba(236, 208, 139, 0.6);
+        border-radius: 14px;
+        background: linear-gradient(135deg, #c69d4f, #9c742e);
+        color: #111a14;
+        font: inherit;
+        font-size: 1.1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.18s ease, filter 0.18s ease;
+      }
+
+      #start-btn:hover {
+        filter: brightness(1.08);
+        transform: translateY(-1px);
+      }
+
+      #start-btn:active {
+        transform: translateY(0);
+      }
+
+      #start-btn:focus-visible,
+      .hud-btn:focus-visible,
+      .dpad-btn:focus-visible {
+        outline: 2px solid var(--gold-bright);
+        outline-offset: 3px;
+      }
+
+      .entry-hints {
+        margin-top: 1.25rem;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 0.84rem;
+        color: var(--text-muted);
+        line-height: 1.7;
+      }
+
+      /* أدوات التحكم داخل الجولة */
+      #controls-hud {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.45s ease;
+      }
+
+      #controls-hud.is-active {
+        opacity: 1;
+      }
+
+      #status-pill {
+        position: fixed;
+        top: max(1rem, env(safe-area-inset-top, 0px));
+        inset-inline-start: max(1rem, env(safe-area-inset-left, 0px));
+        padding: 0.45rem 0.9rem;
+        border-radius: 999px;
+        background: rgba(11, 25, 20, 0.72);
+        border: 1px solid var(--border-gold);
+        color: var(--text-main);
+        font-size: 0.85rem;
+        backdrop-filter: blur(8px);
+      }
+
+      #crosshair {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        width: 6px;
+        height: 6px;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background: rgba(246, 241, 230, 0.65);
+        box-shadow: 0 0 8px rgba(0, 0, 0, 0.45);
+      }
+
+      .action-bar {
+        position: fixed;
+        bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+        inset-inline-end: max(1.25rem, env(safe-area-inset-right, 0px));
+        display: flex;
+        gap: 0.65rem;
+        pointer-events: auto;
+      }
+
+      .hud-btn {
+        min-inline-size: 108px;
+        min-block-size: var(--target-size);
+        padding: 0.65rem 1.15rem;
+        border-radius: 14px;
+        border: 1px solid var(--border-gold);
+        background: rgba(12, 28, 22, 0.78);
+        color: var(--gold-bright);
+        font: inherit;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+        backdrop-filter: blur(8px);
+        transition: background 0.2s ease, transform 0.15s ease;
+      }
+
+      .hud-btn[aria-pressed='true'] {
+        background: rgba(198, 157, 79, 0.28);
+        border-color: var(--gold-bright);
+      }
+
+      /* أزرار اللمس للجوال */
+      #touch-controls {
+        position: fixed;
+        bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+        inset-inline-start: max(1.25rem, env(safe-area-inset-left, 0px));
+        display: none;
+        grid-template-columns: repeat(3, 52px);
+        grid-template-rows: repeat(3, 52px);
+        gap: 6px;
+        pointer-events: auto;
+        direction: ltr;
+      }
+
+      @media (pointer: coarse), (max-width: 900px) {
+        #touch-controls {
+          display: grid;
+        }
+      }
+
+      .dpad-btn {
+        min-inline-size: 52px;
+        min-block-size: 52px;
+        border-radius: 14px;
+        border: 1px solid var(--border-gold);
+        background: rgba(12, 28, 22, 0.74);
+        color: var(--text-main);
+        font-size: 1.2rem;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        touch-action: none;
+        backdrop-filter: blur(6px);
+      }
+
+      .dpad-btn:active,
+      .dpad-btn.is-pressed {
+        background: rgba(212, 175, 100, 0.35);
+      }
+
+      .dpad-up { grid-area: 1 / 2; }
+      .dpad-left { grid-area: 2 / 1; }
+      .dpad-right { grid-area: 2 / 3; }
+      .dpad-down { grid-area: 3 / 2; }
+    </style>
+  </head>
+  <body>
+    <canvas id="viewport" aria-label="مشهد ثلاثي الأبعاد للمسجد النبوي"></canvas>
+
+    <section id="entry-screen" role="dialog" aria-modal="true" aria-labelledby="entry-title">
+      <div class="entry-card">
+        <div class="entry-emblem" aria-hidden="true">❖</div>
+        <h1 id="entry-title">المسجد النبوي 3D</h1>
+        <p>
+          جولة افتراضية هادئة تبدأ من الساحة الخارجية مروراً بالبوابة المفتوحة نحو الرواق الداخلي
+          بإضاءة سينمائية وحركة واقعية.
+        </p>
+        <button id="start-btn" type="button">ابدأ الجولة</button>
+        <div class="entry-hints">
+          WASD أو الأسهم للمشي • الفأرة أو السحب للالتفات • زر C للجلوس والقيام
+        </div>
+      </div>
+    </section>
+
+    <div id="controls-hud" aria-hidden="true">
+      <div id="status-pill" role="status" aria-live="polite">جارٍ تجهيز المشهد...</div>
+      <div id="crosshair" aria-hidden="true"></div>
+
+      <div id="touch-controls" aria-label="أزرار الحركة باللمس">
+        <button class="dpad-btn dpad-up" type="button" data-move="forward" aria-label="التحرك للأمام">▲</button>
+        <button class="dpad-btn dpad-left" type="button" data-move="left" aria-label="التحرك لليسار">◀</button>
+        <button class="dpad-btn dpad-right" type="button" data-move="right" aria-label="التحرك لليمين">▶</button>
+        <button class="dpad-btn dpad-down" type="button" data-move="backward" aria-label="التحرك للخلف">▼</button>
+      </div>
+
+      <div class="action-bar">
+        <button id="sit-btn" class="hud-btn" type="button" aria-pressed="false">
+          جلوس
+        </button>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
