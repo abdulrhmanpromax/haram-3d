@@ -11,12 +11,15 @@
 ![Vite](https://img.shields.io/badge/VITE-8-111318?style=for-the-badge&logo=vite&logoColor=D4A017)
 ![JavaScript](https://img.shields.io/badge/JAVASCRIPT-ES_MODULES-0C1B3D?style=for-the-badge&logo=javascript&logoColor=D4A017)
 ![Arabic UI](https://img.shields.io/badge/UI-ARABIC_RTL-111318?style=for-the-badge&logo=googletranslate&logoColor=D4A017)
+[![Visit in 3D](https://img.shields.io/badge/START%20THE%20VISIT-abdulrhmanpromax.github.io-D4A017?style=for-the-badge&logo=googlechrome&logoColor=0C1B3D)](https://abdulrhmanpromax.github.io/haram-3d/)
 
 [**Run it locally**](#run-it-locally) · [**Controls**](#controls) · [**Credits**](#credits) · [**العربية**](#العربية)
 
 </div>
 
 > An independent, personal project built for the love of the place. It is not an official model of the mosque and is not affiliated with its administration.
+
+<img src="docs/preview.jpg" width="100%" alt="Al-Masjid an-Nabawi 3D in game — King Fahd Gate 20-22, the courtyard and the portico">
 
 ---
 
@@ -54,6 +57,8 @@ A quiet, first-person walk through a 3D reconstruction of the Prophet's Mosque i
 - Every object placement, human and audio spot is read from JSON in `src/data/`, so the scene can be rearranged without touching code.
 
 ## Run it locally
+
+**Open the live visit: https://abdulrhmanpromax.github.io/haram-3d/** — press **ابدأ الجولة**.
 
 ```bash
 git clone https://github.com/abdulrhmanpromax/haram-3d.git
