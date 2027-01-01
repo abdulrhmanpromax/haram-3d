@@ -183,6 +183,15 @@ export function buildNabawiLandmarks(config, mats, details) {
     niches.push({ p: [cy.minX - 0.62, 3.1, z], r: [0, -Math.PI / 2, 0], s: [2.4, 3.0, 0.5] });
     niches.push({ p: [cy.maxX + 0.62, 3.1, z], r: [0, Math.PI / 2, 0], s: [2.4, 3.0, 0.5] });
   }
+  // Marble dado and a gold band along the courtyard walls, so they are not flat planes.
+  const dado = new THREE.MeshStandardMaterial({ color: '#e7ddc9', roughness: 0.42, metalness: 0.03, envMapIntensity: 1.1 });
+  const bands = [];
+  bands.push({ p: [0, 1.25, cy.maxZ + 0.63], s: [cy.maxX - cy.minX, 2.5, 0.06] });
+  bands.push({ p: [cy.minX - 0.63, 1.25, (cy.minZ + cy.maxZ) / 2], s: [0.06, 2.5, cy.maxZ - cy.minZ] });
+  bands.push({ p: [cy.maxX + 0.63, 1.25, (cy.minZ + cy.maxZ) / 2], s: [0.06, 2.5, cy.maxZ - cy.minZ] });
+  group.add(makeInstanced(new THREE.BoxGeometry(1, 1, 1), dado, bands, false, true));
+  const goldBands = bands.map((b) => ({ p: [b.p[0], 2.54, b.p[2]], s: [b.s[0], 0.1, b.s[2] + 0.02] }));
+  group.add(makeInstanced(new THREE.BoxGeometry(1, 1, 1), lm.gold, goldBands, false, false));
   const nicheGeo = new THREE.BoxGeometry(1, 1, 1);
   const nicheInner = new THREE.MeshStandardMaterial({ color: '#3d5a49', roughness: 0.6, metalness: 0.05, envMapIntensity: 0.8 });
   group.add(makeInstanced(nicheGeo, nicheInner, niches, false, true));
