@@ -106,7 +106,11 @@ export async function loadHaramWorld(scene, config, options = {}) {
       if (!res.ok) return null;
       const buf = await res.arrayBuffer();
       if (buf.byteLength < 12 || new DataView(buf).getUint32(0, true) !== GLB_MAGIC) return null;
-      return await new Promise((resolve) => loader.parse(buf, '', (g) => { poseHumanRest(g.scene); normalizeHumanHeight(g.scene); resolve({ scene: g.scene, animations: g.animations || [] }); }, () => resolve(null)));
+      return await new Promise((resolve) => loader.parse(buf, '', (g) => {
+        try { poseHumanRest(g.scene); normalizeHumanHeight(g.scene); }
+        catch (err) { console.warn('[haram] rig rest pose skipped', err); }
+        resolve({ scene: g.scene, animations: g.animations || [] });
+      }, () => resolve(null)));
     }).catch(() => null);
     glbCache.set(url, task); return task;
   };

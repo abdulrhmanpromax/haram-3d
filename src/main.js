@@ -87,7 +87,8 @@ loadHaramWorld(scene, sceneConfig)
         : 'تم تحميل مجسم المسجد النبوي';
     }
   })
-  .catch(() => {
+  .catch((err) => {
+    console.error('[haram] world load failed', err);
     if (statusPill) statusPill.textContent = 'المشهد جاهز';
   });
 
@@ -100,6 +101,10 @@ function animate() {
   audio.update(player.position);
   if (world) world.update(dt);
   renderer.render(scene, cinemaCamera.camera);
+}
+
+if (new URLSearchParams(window.location.search).has('debug')) {
+  window.__haram3d = { scene, get world() { return world; }, camera: cinemaCamera.camera, player };
 }
 
 animate();
