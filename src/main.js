@@ -83,7 +83,7 @@ loadHaramWorld(scene, sceneConfig)
     interaction.setInteractables(loaded.interactables);
     if (statusPill) {
       statusPill.textContent = loaded.usedFallback
-        ? 'وضع المعاينة المعمارية (في انتظار ملفات GLB)'
+        ? (sceneConfig.scene?.hallModel ? 'وضع المعاينة المعمارية (في انتظار ملفات GLB)' : 'تم بناء المشهد المعماري')
         : 'تم تحميل مجسم المسجد النبوي';
     }
   })
