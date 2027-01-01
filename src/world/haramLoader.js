@@ -15,24 +15,28 @@ function rotateBoneWorld(bone, axisWorld, angle) {
   bone.quaternion.premultiply(_pq.clone().invert().multiply(q).multiply(_pq));
   bone.updateMatrixWorld(true);
 }
-// Rigs ship in a T/A-pose with no animation clips: drop the arms to a natural rest pose.
+// Rigs ship in an A-pose with no animation clips: settle the arms into a natural rest pose.
 function poseHumanRest(root) {
-  const pairs = [['upperarm_l', 'lowerarm_l'], ['upperarm_r', 'lowerarm_r']];
   const up = root.getObjectByName('upperarm_l') || root.getObjectByName('upperarm_r');
   if (!up) return;
+  const box = new THREE.Box3().setFromObject(root);
+  if (!(box.max.y - box.min.y > 1.6)) return; // seated / prostrating rigs are already authored in pose
   root.updateMatrixWorld(true);
   const down = new THREE.Vector3(0, -1, 0), a = new THREE.Vector3(), b = new THREE.Vector3(), axis = new THREE.Vector3();
-  for (const [upper, lower] of pairs) {
+  for (const [upper, lower] of [['upperarm_l', 'lowerarm_l'], ['upperarm_r', 'lowerarm_r']]) {
     const upBone = root.getObjectByName(upper), lowBone = root.getObjectByName(lower);
     if (!upBone || !lowBone) continue;
-    a.setFromMatrixPosition(upBone.matrixWorld); b.setFromMatrixPosition(lowBone.matrixWorld);
+    a.setFromMatrixPosition(upBone.matrixWorld);
+    b.setFromMatrixPosition(lowBone.matrixWorld);
     const dir = b.sub(a).normalize();
-    if (Math.abs(dir.y) > 0.45) continue; // already posed, leave it alone
     axis.crossVectors(dir, down);
     if (axis.lengthSq() < 1e-6) continue;
     axis.normalize();
-    rotateBoneWorld(upBone, axis, 1.22);
-    rotateBoneWorld(lowBone, axis, 0.22);
+    const angleToDown = Math.acos(THREE.MathUtils.clamp(dir.dot(down), -1, 1));
+    const target = angleToDown - 0.16; // keep a small gap between arm and body
+    if (target < 0.08) continue;
+    rotateBoneWorld(upBone, axis, target);
+    rotateBoneWorld(lowBone, axis, 0.18); // slight elbow bend so the arms are not ramrod straight
   }
 }
 // Character rigs are authored ~3 units tall while the architecture is in metres.
