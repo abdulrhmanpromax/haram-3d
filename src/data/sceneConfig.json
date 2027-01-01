@@ -12,7 +12,7 @@
     "axisNote": "+Z شمالاً (الساحة الشمالية)، -Z جنوباً (اتجاه القبلة)"
   },
   "scene": {
-    "hallModel": "./scene/haram_hall_prototype.glb",
+    "hallModel": null,
     "bounds": {
       "minX": -15.4,
       "maxX": 15.4,

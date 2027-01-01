@@ -132,3 +132,7 @@ npm run dev
 الكود برخصة **MIT**. الوسائط الخارجية (الأصوات والمجسمات) تحتفظ برخصها الأصلية كما هو مكتوب في أسماء الملفات داخل `public/audio/` و`public/humans/`.
 
 </div>
+
+## Scene assets note
+
+`public/scene/haram_hall_prototype.glb` is an early, incomplete hall prototype (15 meshes, no arcade/column detailing), so `scene.hallModel` stays `null` and the hall is built procedurally from `src/data/sceneConfig.json` + `src/data/haramDetails.json`. Point `hallModel` at a finished GLB when one exists.
