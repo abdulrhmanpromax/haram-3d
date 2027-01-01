@@ -8,7 +8,7 @@
     "hallBounds": { "minX": -16, "maxX": 16, "minZ": -24, "maxZ": 6, "ceilingHeight": 7.6 }
   },
   "sanctuaryDetails": {
-    "chandelierModel": "/scene/chandelier.glb",
+    "chandelierModel": "./scene/chandelier.glb",
     "rawdahCarpet": {
       "center": [10.4, -18.8],
       "size": [9.2, 8.2]
@@ -165,8 +165,8 @@
       "id": "tahfeez_circle_west",
       "name": "حلقة تحفيظ القرآن - الرواق الغربي",
       "center": [-6.6, 0, -8.2],
-      "teacherModel": "/humans/tahfeez_teacher.glb",
-      "studentModel": "/humans/seated_student.glb",
+      "teacherModel": "./humans/tahfeez_teacher.glb",
+      "studentModel": "./humans/seated_student.glb",
       "teacher": { "position": [-6.6, 0, -8.2], "rotationY": 0.8 },
       "playerSeat": { "position": [-6.95, 0, -6.65], "rotationY": -0.22 },
       "studentCount": 5,
@@ -183,8 +183,8 @@
       "id": "tahfeez_circle_east",
       "name": "حلقة تحفيظ القرآن - الرواق الشرقي",
       "center": [7.6, 0, -8.8],
-      "teacherModel": "/humans/tahfeez_teacher.glb",
-      "studentModel": "/humans/seated_student.glb",
+      "teacherModel": "./humans/tahfeez_teacher.glb",
+      "studentModel": "./humans/seated_student.glb",
       "teacher": { "position": [7.6, 0, -8.8], "rotationY": -0.75 },
       "studentCount": 6,
       "students": [

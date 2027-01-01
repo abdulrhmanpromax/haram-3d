@@ -2,15 +2,15 @@ import sceneConfig from '../data/sceneConfig.json';
 
 const TIMES = [{ id: 'fajr', label: 'فجر' }, { id: 'dhuhr', label: 'ظهر' }, { id: 'maghrib', label: 'مغرب' }, { id: 'night', label: 'ليل' }];
 const SURAHS = [
-  { id: 'alfatiha', title: 'سورة الفاتحة', basmalah: false, url: '/audio/hudhaify_alfatiha.ogg', ayat: ['بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿١﴾', 'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ﴿٢﴾', 'الرَّحْمَٰنِ الرَّحِيمِ ﴿٣﴾', 'مَالِكِ يَوْمِ الدِّينِ ﴿٤﴾', 'إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ﴿٥﴾', 'اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ﴿٦﴾', 'صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ ﴿٧﴾'] },
-  { id: 'alikhlas', title: 'سورة الإخلاص', basmalah: true, url: '/audio/hudhaify_alikhlas.ogg', ayat: ['قُلْ هُوَ اللَّهُ أَحَدٌ ﴿١﴾', 'اللَّهُ الصَّمَدُ ﴿٢﴾', 'لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾', 'وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ ﴿٤﴾'] },
-  { id: 'alfalaq', title: 'سورة الفلق', basmalah: true, url: '/audio/hudhaify_alfalaq.ogg', ayat: ['قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ﴿١﴾', 'مِنْ شَرِّ مَا خَلَقَ ﴿٢﴾', 'وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ﴿٣﴾', 'وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ﴿٤﴾', 'وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴿٥﴾'] },
-  { id: 'annas', title: 'سورة الناس', basmalah: true, url: '/audio/hudhaify_annas.ogg', ayat: ['قُلْ أَعُوذُ بِرَبِّ النَّاسِ ﴿١﴾', 'مَلِكِ النَّاسِ ﴿٢﴾', 'إِلَٰهِ النَّاسِ ﴿٣﴾', 'مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ﴿٤﴾', 'الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ﴿٥﴾', 'مِنَ الْجِنَّةِ وَالنَّاسِ ﴿٦﴾'] },
+  { id: 'alfatiha', title: 'سورة الفاتحة', basmalah: false, url: './audio/hudhaify_alfatiha.ogg', ayat: ['بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿١﴾', 'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ﴿٢﴾', 'الرَّحْمَٰنِ الرَّحِيمِ ﴿٣﴾', 'مَالِكِ يَوْمِ الدِّينِ ﴿٤﴾', 'إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ﴿٥﴾', 'اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ﴿٦﴾', 'صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ ﴿٧﴾'] },
+  { id: 'alikhlas', title: 'سورة الإخلاص', basmalah: true, url: './audio/hudhaify_alikhlas.ogg', ayat: ['قُلْ هُوَ اللَّهُ أَحَدٌ ﴿١﴾', 'اللَّهُ الصَّمَدُ ﴿٢﴾', 'لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾', 'وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ ﴿٤﴾'] },
+  { id: 'alfalaq', title: 'سورة الفلق', basmalah: true, url: './audio/hudhaify_alfalaq.ogg', ayat: ['قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ﴿١﴾', 'مِنْ شَرِّ مَا خَلَقَ ﴿٢﴾', 'وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ﴿٣﴾', 'وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ﴿٤﴾', 'وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴿٥﴾'] },
+  { id: 'annas', title: 'سورة الناس', basmalah: true, url: './audio/hudhaify_annas.ogg', ayat: ['قُلْ أَعُوذُ بِرَبِّ النَّاسِ ﴿١﴾', 'مَلِكِ النَّاسِ ﴿٢﴾', 'إِلَٰهِ النَّاسِ ﴿٣﴾', 'مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ﴿٤﴾', 'الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ﴿٥﴾', 'مِنَ الْجِنَّةِ وَالنَّاسِ ﴿٦﴾'] },
 ];
 const EXTRA_FALLBACK = [
-  { id: 'yasin', title: 'سورة يس', url: '/audio/hudhaify_yasin.ogg' },
-  { id: 'arrahman', title: 'سورة الرحمن', url: '/audio/hudhaify_arrahman.ogg' },
-  { id: 'almulk', title: 'سورة الملك', url: '/audio/hudhaify_almulk.ogg' },
+  { id: 'yasin', title: 'سورة يس', url: './audio/hudhaify_yasin.ogg' },
+  { id: 'arrahman', title: 'سورة الرحمن', url: './audio/hudhaify_arrahman.ogg' },
+  { id: 'almulk', title: 'سورة الملك', url: './audio/hudhaify_almulk.ogg' },
 ];
 const RECITATIONS = sceneConfig.audio?.recitations || [...SURAHS, ...EXTRA_FALLBACK];
 const EXTRA_SURAHS = RECITATIONS.filter((r) => !SURAHS.some((s) => s.id === r.id));
@@ -110,7 +110,7 @@ export class HaramHUD {
       this.dryGain = ctx.createGain(); this.wetGain = ctx.createGain();
       src.connect(this.dryGain); this.dryGain.connect(ctx.destination);
       this.reciteCtx = ctx; this.#applyReciteMix();
-      fetch(sceneConfig.audio?.reverbIr || '/audio/haram_reverb_ir.wav').then((r) => (r.ok ? r.arrayBuffer() : null))
+      fetch(sceneConfig.audio?.reverbIr || './audio/haram_reverb_ir.wav').then((r) => (r.ok ? r.arrayBuffer() : null))
         .then((b) => (b && b.byteLength > 64 ? ctx.decodeAudioData(b) : null))
         .then((buf) => { if (!buf) return; const conv = ctx.createConvolver(); conv.buffer = buf; src.connect(conv); conv.connect(this.wetGain); this.wetGain.connect(ctx.destination); }).catch(() => {});
     } catch { this.audioEl.volume = 0.62; }

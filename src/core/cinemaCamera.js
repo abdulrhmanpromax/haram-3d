@@ -69,7 +69,7 @@ const WARM_POOLS = [
 
 async function loadOptionalHdrEnv(scene, renderer, fallbackRT) {
   try {
-    const res = await fetch('/textures/env.hdr');
+    const res = await fetch('./textures/env.hdr');
     if (!res.ok || (res.headers.get('content-type') || '').includes('text/html')) return;
     const buf = await res.arrayBuffer();
     const head = buf.byteLength >= 10 ? new Uint8Array(buf, 0, 2) : null;

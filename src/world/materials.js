@@ -91,10 +91,10 @@ function buildSahnMarble(aniso) {
     map, roughnessMap, bumpMap, bumpScale: 0.014, roughness: 1, metalness: 0.04, clearcoat: 0.24, clearcoatRoughness: 0.16, envMapIntensity: 1.35,
   });
   Promise.all([
-    loadOptionalTex('/textures/marble.png', aniso, rep, true),
-    loadOptionalTex('/textures/marble_color.jpg', aniso, rep, true),
-    loadOptionalTex('/textures/marble_roughness.jpg', aniso, rep, false),
-    loadOptionalTex('/textures/marble_normal.jpg', aniso, rep, false),
+    loadOptionalTex('./textures/marble.png', aniso, rep, true),
+    loadOptionalTex('./textures/marble_color.jpg', aniso, rep, true),
+    loadOptionalTex('./textures/marble_roughness.jpg', aniso, rep, false),
+    loadOptionalTex('./textures/marble_normal.jpg', aniso, rep, false),
   ]).then(([png, col, rough, norm]) => {
     if (png || col) mat.map = png || col;
     if (rough) mat.roughnessMap = rough;
@@ -118,7 +118,7 @@ function buildHaramCarpet(aniso, rep = [10, 12], tint = '#ffffff') {
     for (let y = 0; y < s; y += 2) for (let x = 0; x < s; x += 2) { const v = 108 + ((x * 29 + y * 53) % 42); ctx.fillStyle = `rgb(${v},${v},${v})`; ctx.fillRect(x, y, 2, 2); }
   });
   const mat = new THREE.MeshStandardMaterial({ color: tint, map, bumpMap, bumpScale: 0.012, roughness: 0.92, metalness: 0, envMapIntensity: 0.35 });
-  loadOptionalTex('/textures/carpet.png', aniso, rep, true).then((tex) => {
+  loadOptionalTex('./textures/carpet.png', aniso, rep, true).then((tex) => {
     if (tex) { mat.map = tex; mat.needsUpdate = true; }
   });
   return mat;
@@ -142,8 +142,8 @@ export function createHaramMaterials(renderer) {
   });
   const antiqueBrass = new THREE.MeshStandardMaterial({ color: '#c9a24a', metalness: 0.85, roughness: 0.32, bumpMap: brassBump, bumpScale: 0.005, envMapIntensity: 1.4 });
   const goldOrnament = new THREE.MeshStandardMaterial({ color: '#d8b45e', metalness: 0.55, roughness: 0.36, bumpMap: brassBump, bumpScale: 0.006, envMapIntensity: 1.25 });
-  loadOptionalTex('/textures/brass_roughness.jpg', aniso, [4, 4], false).then((r) => { if (r) { antiqueBrass.roughnessMap = r; antiqueBrass.needsUpdate = true; } });
-  loadOptionalTex('/textures/gold_ornament.png', aniso, [4, 4], true).then((g) => {
+  loadOptionalTex('./textures/brass_roughness.jpg', aniso, [4, 4], false).then((r) => { if (r) { antiqueBrass.roughnessMap = r; antiqueBrass.needsUpdate = true; } });
+  loadOptionalTex('./textures/gold_ornament.png', aniso, [4, 4], true).then((g) => {
     if (!g) return;
     antiqueBrass.map = g; antiqueBrass.color.set('#f5e4b8'); antiqueBrass.metalness = 0.62; antiqueBrass.roughness = 0.34; antiqueBrass.needsUpdate = true;
     goldOrnament.map = g; goldOrnament.color.set('#ffffff'); goldOrnament.needsUpdate = true;

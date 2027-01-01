@@ -90,7 +90,7 @@ export async function loadHaramWorld(scene, config, options = {}) {
   const archCfg = config.architecture || {}, circles = haramDetails.tahfeezCircles || [];
   const [hallGlb, chandGlb, rawdahGlb, seatedStudentGlb, teacherGlb] = await Promise.all([
     loadGlb(config.scene.hallModel), loadGlb(archCfg.chandelierModel || haramDetails.sanctuaryDetails?.chandelierModel),
-    loadGlb(archCfg.rawdahScreen?.model), loadGlb(circles[0]?.studentModel || '/humans/seated_student.glb'), loadGlb(circles[0]?.teacherModel || '/humans/tahfeez_teacher.glb'),
+    loadGlb(archCfg.rawdahScreen?.model), loadGlb(circles[0]?.studentModel || './humans/seated_student.glb'), loadGlb(circles[0]?.teacherModel || './humans/tahfeez_teacher.glb'),
     ...(archCfg.pieces || []).map((p) => loadGlb(p.model)), ...(config.humans || []).map((h) => loadGlb(h.model)), ...(config.props || []).map((p) => loadGlb(p.model)),
   ]);
   let arch = null;

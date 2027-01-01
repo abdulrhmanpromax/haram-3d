@@ -12,7 +12,7 @@
     "axisNote": "+Z شمالاً (الساحة الشمالية)، -Z جنوباً (اتجاه القبلة)"
   },
   "scene": {
-    "hallModel": "/scene/haram_hall.glb",
+    "hallModel": "./scene/haram_hall.glb",
     "bounds": {
       "minX": -15.4,
       "maxX": 15.4,
@@ -48,13 +48,13 @@
     "depth": 0.9
   },
   "architecture": {
-    "chandelierModel": "/scene/chandelier.glb",
+    "chandelierModel": "./scene/chandelier.glb",
     "pieces": [
       {
         "id": "mihrab",
         "name": "المحراب النبوي",
         "type": "mihrab",
-        "model": "/scene/mihrab.glb",
+        "model": "./scene/mihrab.glb",
         "position": [-1.1, 0, -22.8],
         "rotationY": 3.1416,
         "scale": [0.62, 0.68, 0.62],
@@ -65,7 +65,7 @@
         "id": "minbar",
         "name": "المنبر النبوي",
         "type": "minbar",
-        "model": "/scene/minbar.glb",
+        "model": "./scene/minbar.glb",
         "position": [4.15, 0, -21.75],
         "rotationY": 3.1416,
         "scale": [0.72, 0.72, 0.72],
@@ -74,7 +74,7 @@
       }
     ],
     "rawdahScreen": {
-      "model": "/scene/rawdah_screen.glb",
+      "model": "./scene/rawdah_screen.glb",
       "fallbackSize": [4.16, 4.2, 0.35],
       "instances": [
         { "id": "rawdah_q1", "position": [9.0, 0, -23.15], "rotationY": 0, "scale": [0.52, 0.76, 0.76], "collider": [4.16, 0.55] },
@@ -105,44 +105,44 @@
     ]
   },
   "humans": [
-    { "id": "uzbek_visitor", "name": "زائر أوزبكي", "role": "أوزبكي", "model": "/humans/uzbek_visitor.glb", "position": [2.6, 0, 10.8], "rotationY": -0.55, "posture": "standing", "color": "#3d5a73", "colliderRadius": 0.45, "interactionPoint": true },
-    { "id": "uzbek_visitor_2", "name": "زائر أوزبكي", "role": "أوزبكي", "model": "/humans/uzbek_visitor.glb", "position": [3.55, 0, 11.45], "rotationY": -2.45, "posture": "standing", "color": "#45647d", "colliderRadius": 0.42 },
-    { "id": "uzbek_visitor_3", "name": "زائر أوزبكي", "role": "أوزبكي", "model": "/humans/uzbek_visitor.glb", "position": [-3.4, 0, 8.8], "rotationY": 2.75, "posture": "standing", "color": "#355066", "colliderRadius": 0.42 },
-    { "id": "uzbek_visitor_4", "name": "زائر أوزبكي", "role": "أوزبكي", "model": "/humans/uzbek_visitor.glb", "position": [-1.9, 0, -1.6], "rotationY": 3.14, "posture": "standing", "color": "#415d75", "colliderRadius": 0.42 },
-    { "id": "tahfeez_teacher", "name": "معلم تحفيظ", "role": "معلم تحفيظ", "model": "/humans/tahfeez_teacher.glb", "position": [-6.6, 0, -8.2], "rotationY": 0.8, "posture": "sitting", "color": "#dcd6c8", "colliderRadius": 0.52, "interactionPoint": true },
-    { "id": "worshipper", "name": "مصلي", "role": "مصلي", "model": "/humans/worshipper.glb", "position": [6.8, 0, -14.2], "rotationY": 3.14, "posture": "standing", "color": "#e5e0d5", "colliderRadius": 0.42 },
-    { "id": "worshipper_2", "name": "مصلي", "role": "مصلي", "model": "/humans/worshipper.glb", "position": [3.2, 0, -14.2], "rotationY": 3.14, "posture": "standing", "color": "#e8e3d8", "colliderRadius": 0.42 },
-    { "id": "worshipper_3", "name": "مصلي", "role": "مصلي", "model": "/humans/worshipper.glb", "position": [-3.4, 0, -14.2], "rotationY": 3.14, "posture": "standing", "color": "#ded8cc", "colliderRadius": 0.42 },
-    { "id": "worshipper_4", "name": "مصلي", "role": "مصلي", "model": "/humans/worshipper.glb", "position": [-8.4, 0, -14.2], "rotationY": 3.14, "posture": "standing", "color": "#e2ddd2", "colliderRadius": 0.42 },
-    { "id": "worshipper_5", "name": "مصلي", "role": "مصلي", "model": "/humans/worshipper.glb", "position": [2.4, 0, -11.8], "rotationY": 3.14, "posture": "standing", "color": "#ebe6dc", "colliderRadius": 0.42 },
-    { "id": "worshipper_6", "name": "مصلي", "role": "مصلي", "model": "/humans/worshipper.glb", "position": [-2.6, 0, -11.8], "rotationY": 3.14, "posture": "standing", "color": "#dfd9cd", "colliderRadius": 0.42 },
-    { "id": "worshipper_7", "name": "مصلي", "role": "مصلي", "model": "/humans/worshipper.glb", "position": [-7.5, 0, -3.4], "rotationY": 3.14, "posture": "standing", "color": "#e4dfd4", "colliderRadius": 0.42 },
-    { "id": "worshipper_8", "name": "مصلي", "role": "مصلي", "model": "/humans/worshipper.glb", "position": [7.6, 0, -3.4], "rotationY": 3.14, "posture": "standing", "color": "#e0dad0", "colliderRadius": 0.42 },
-    { "id": "worshipper_cy1", "name": "زائر في الساحة", "role": "زائر", "model": "/humans/worshipper.glb", "position": [-3.2, 0, 12.6], "rotationY": 2.82, "posture": "standing", "color": "#e6e1d6", "colliderRadius": 0.42 },
-    { "id": "worshipper_cy2", "name": "زائر في الساحة", "role": "زائر", "model": "/humans/worshipper.glb", "position": [6.8, 0, 14.8], "rotationY": -2.55, "posture": "standing", "color": "#dcd6ca", "colliderRadius": 0.42 },
-    { "id": "praying_1", "name": "مصلي ساجد", "role": "مصلي", "model": "/humans/praying_man.glb", "position": [-3.2, 0, -17.6], "rotationY": 3.14, "posture": "prostrating", "color": "#e6e1d7", "colliderRadius": 0.48 },
-    { "id": "praying_2", "name": "مصلي ساجد", "role": "مصلي", "model": "/humans/praying_man.glb", "position": [-1.5, 0, -17.6], "rotationY": 3.14, "posture": "prostrating", "color": "#dfd9ce", "colliderRadius": 0.48 },
-    { "id": "praying_3", "name": "مصلي ساجد", "role": "مصلي", "model": "/humans/praying_man.glb", "position": [0.9, 0, -17.6], "rotationY": 3.14, "posture": "prostrating", "color": "#e8e3d9", "colliderRadius": 0.48 },
-    { "id": "praying_4", "name": "مصلي ساجد", "role": "مصلي", "model": "/humans/praying_man.glb", "position": [2.5, 0, -17.6], "rotationY": 3.14, "posture": "prostrating", "color": "#dcd6cb", "colliderRadius": 0.48 },
-    { "id": "praying_5", "name": "مصلي في الروضة", "role": "مصلي", "model": "/humans/praying_man.glb", "position": [7.4, 0, -17.6], "rotationY": 3.14, "posture": "prostrating", "color": "#e5e0d5", "colliderRadius": 0.48 },
-    { "id": "praying_6", "name": "مصلي في الروضة", "role": "مصلي", "model": "/humans/praying_man.glb", "position": [9.1, 0, -17.6], "rotationY": 3.14, "posture": "prostrating", "color": "#e1dcd1", "colliderRadius": 0.48 },
-    { "id": "praying_7", "name": "مصلي ساجد", "role": "مصلي", "model": "/humans/praying_man.glb", "position": [-7.8, 0, -15.4], "rotationY": 3.14, "posture": "prostrating", "color": "#ddd7cc", "colliderRadius": 0.48 },
-    { "id": "praying_8", "name": "مصلي ساجد", "role": "مصلي", "model": "/humans/praying_man.glb", "position": [-2.3, 0, -15.4], "rotationY": 3.14, "posture": "prostrating", "color": "#e7e2d8", "colliderRadius": 0.48 },
-    { "id": "praying_9", "name": "مصلي ساجد", "role": "مصلي", "model": "/humans/praying_man.glb", "position": [1.8, 0, -15.4], "rotationY": 3.14, "posture": "prostrating", "color": "#e0dad0", "colliderRadius": 0.48 },
-    { "id": "praying_10", "name": "مصلي في الروضة", "role": "مصلي", "model": "/humans/praying_man.glb", "position": [8.2, 0, -15.4], "rotationY": 3.14, "posture": "prostrating", "color": "#e4dfd5", "colliderRadius": 0.48 },
-    { "id": "woman_nw1", "name": "زائرة", "role": "زائرة", "model": "/humans/worshipper_woman.glb", "position": [-7.8, 0, 13.8], "rotationY": 2.78, "posture": "standing", "color": "#1e2024", "colliderRadius": 0.42 },
-    { "id": "woman_nw2", "name": "زائرة", "role": "زائرة", "model": "/humans/worshipper_woman.glb", "position": [-8.7, 0, 14.3], "rotationY": 2.65, "posture": "standing", "color": "#23252a", "colliderRadius": 0.42 },
-    { "id": "woman_ne1", "name": "زائرة", "role": "زائرة", "model": "/humans/worshipper_woman.glb", "position": [8.4, 0, 13.6], "rotationY": -2.72, "posture": "standing", "color": "#1c1e22", "colliderRadius": 0.42 },
-    { "id": "woman_ne2", "name": "زائرة", "role": "زائرة", "model": "/humans/worshipper_woman.glb", "position": [9.3, 0, 14.2], "rotationY": -2.62, "posture": "standing", "color": "#25272c", "colliderRadius": 0.42 },
-    { "id": "woman_in_w", "name": "مصلية", "role": "مصلية", "model": "/humans/worshipper_woman.glb", "position": [-12.2, 0, 2.8], "rotationY": 3.14, "posture": "standing", "color": "#1f2126", "colliderRadius": 0.42 },
-    { "id": "woman_in_e", "name": "مصلية", "role": "مصلية", "model": "/humans/worshipper_woman.glb", "position": [12.2, 0, 2.8], "rotationY": 3.14, "posture": "standing", "color": "#1f2126", "colliderRadius": 0.42 }
+    { "id": "uzbek_visitor", "name": "زائر أوزبكي", "role": "أوزبكي", "model": "./humans/uzbek_visitor.glb", "position": [2.6, 0, 10.8], "rotationY": -0.55, "posture": "standing", "color": "#3d5a73", "colliderRadius": 0.45, "interactionPoint": true },
+    { "id": "uzbek_visitor_2", "name": "زائر أوزبكي", "role": "أوزبكي", "model": "./humans/uzbek_visitor.glb", "position": [3.55, 0, 11.45], "rotationY": -2.45, "posture": "standing", "color": "#45647d", "colliderRadius": 0.42 },
+    { "id": "uzbek_visitor_3", "name": "زائر أوزبكي", "role": "أوزبكي", "model": "./humans/uzbek_visitor.glb", "position": [-3.4, 0, 8.8], "rotationY": 2.75, "posture": "standing", "color": "#355066", "colliderRadius": 0.42 },
+    { "id": "uzbek_visitor_4", "name": "زائر أوزبكي", "role": "أوزبكي", "model": "./humans/uzbek_visitor.glb", "position": [-1.9, 0, -1.6], "rotationY": 3.14, "posture": "standing", "color": "#415d75", "colliderRadius": 0.42 },
+    { "id": "tahfeez_teacher", "name": "معلم تحفيظ", "role": "معلم تحفيظ", "model": "./humans/tahfeez_teacher.glb", "position": [-6.6, 0, -8.2], "rotationY": 0.8, "posture": "sitting", "color": "#dcd6c8", "colliderRadius": 0.52, "interactionPoint": true },
+    { "id": "worshipper", "name": "مصلي", "role": "مصلي", "model": "./humans/worshipper.glb", "position": [6.8, 0, -14.2], "rotationY": 3.14, "posture": "standing", "color": "#e5e0d5", "colliderRadius": 0.42 },
+    { "id": "worshipper_2", "name": "مصلي", "role": "مصلي", "model": "./humans/worshipper.glb", "position": [3.2, 0, -14.2], "rotationY": 3.14, "posture": "standing", "color": "#e8e3d8", "colliderRadius": 0.42 },
+    { "id": "worshipper_3", "name": "مصلي", "role": "مصلي", "model": "./humans/worshipper.glb", "position": [-3.4, 0, -14.2], "rotationY": 3.14, "posture": "standing", "color": "#ded8cc", "colliderRadius": 0.42 },
+    { "id": "worshipper_4", "name": "مصلي", "role": "مصلي", "model": "./humans/worshipper.glb", "position": [-8.4, 0, -14.2], "rotationY": 3.14, "posture": "standing", "color": "#e2ddd2", "colliderRadius": 0.42 },
+    { "id": "worshipper_5", "name": "مصلي", "role": "مصلي", "model": "./humans/worshipper.glb", "position": [2.4, 0, -11.8], "rotationY": 3.14, "posture": "standing", "color": "#ebe6dc", "colliderRadius": 0.42 },
+    { "id": "worshipper_6", "name": "مصلي", "role": "مصلي", "model": "./humans/worshipper.glb", "position": [-2.6, 0, -11.8], "rotationY": 3.14, "posture": "standing", "color": "#dfd9cd", "colliderRadius": 0.42 },
+    { "id": "worshipper_7", "name": "مصلي", "role": "مصلي", "model": "./humans/worshipper.glb", "position": [-7.5, 0, -3.4], "rotationY": 3.14, "posture": "standing", "color": "#e4dfd4", "colliderRadius": 0.42 },
+    { "id": "worshipper_8", "name": "مصلي", "role": "مصلي", "model": "./humans/worshipper.glb", "position": [7.6, 0, -3.4], "rotationY": 3.14, "posture": "standing", "color": "#e0dad0", "colliderRadius": 0.42 },
+    { "id": "worshipper_cy1", "name": "زائر في الساحة", "role": "زائر", "model": "./humans/worshipper.glb", "position": [-3.2, 0, 12.6], "rotationY": 2.82, "posture": "standing", "color": "#e6e1d6", "colliderRadius": 0.42 },
+    { "id": "worshipper_cy2", "name": "زائر في الساحة", "role": "زائر", "model": "./humans/worshipper.glb", "position": [6.8, 0, 14.8], "rotationY": -2.55, "posture": "standing", "color": "#dcd6ca", "colliderRadius": 0.42 },
+    { "id": "praying_1", "name": "مصلي ساجد", "role": "مصلي", "model": "./humans/praying_man.glb", "position": [-3.2, 0, -17.6], "rotationY": 3.14, "posture": "prostrating", "color": "#e6e1d7", "colliderRadius": 0.48 },
+    { "id": "praying_2", "name": "مصلي ساجد", "role": "مصلي", "model": "./humans/praying_man.glb", "position": [-1.5, 0, -17.6], "rotationY": 3.14, "posture": "prostrating", "color": "#dfd9ce", "colliderRadius": 0.48 },
+    { "id": "praying_3", "name": "مصلي ساجد", "role": "مصلي", "model": "./humans/praying_man.glb", "position": [0.9, 0, -17.6], "rotationY": 3.14, "posture": "prostrating", "color": "#e8e3d9", "colliderRadius": 0.48 },
+    { "id": "praying_4", "name": "مصلي ساجد", "role": "مصلي", "model": "./humans/praying_man.glb", "position": [2.5, 0, -17.6], "rotationY": 3.14, "posture": "prostrating", "color": "#dcd6cb", "colliderRadius": 0.48 },
+    { "id": "praying_5", "name": "مصلي في الروضة", "role": "مصلي", "model": "./humans/praying_man.glb", "position": [7.4, 0, -17.6], "rotationY": 3.14, "posture": "prostrating", "color": "#e5e0d5", "colliderRadius": 0.48 },
+    { "id": "praying_6", "name": "مصلي في الروضة", "role": "مصلي", "model": "./humans/praying_man.glb", "position": [9.1, 0, -17.6], "rotationY": 3.14, "posture": "prostrating", "color": "#e1dcd1", "colliderRadius": 0.48 },
+    { "id": "praying_7", "name": "مصلي ساجد", "role": "مصلي", "model": "./humans/praying_man.glb", "position": [-7.8, 0, -15.4], "rotationY": 3.14, "posture": "prostrating", "color": "#ddd7cc", "colliderRadius": 0.48 },
+    { "id": "praying_8", "name": "مصلي ساجد", "role": "مصلي", "model": "./humans/praying_man.glb", "position": [-2.3, 0, -15.4], "rotationY": 3.14, "posture": "prostrating", "color": "#e7e2d8", "colliderRadius": 0.48 },
+    { "id": "praying_9", "name": "مصلي ساجد", "role": "مصلي", "model": "./humans/praying_man.glb", "position": [1.8, 0, -15.4], "rotationY": 3.14, "posture": "prostrating", "color": "#e0dad0", "colliderRadius": 0.48 },
+    { "id": "praying_10", "name": "مصلي في الروضة", "role": "مصلي", "model": "./humans/praying_man.glb", "position": [8.2, 0, -15.4], "rotationY": 3.14, "posture": "prostrating", "color": "#e4dfd5", "colliderRadius": 0.48 },
+    { "id": "woman_nw1", "name": "زائرة", "role": "زائرة", "model": "./humans/worshipper_woman.glb", "position": [-7.8, 0, 13.8], "rotationY": 2.78, "posture": "standing", "color": "#1e2024", "colliderRadius": 0.42 },
+    { "id": "woman_nw2", "name": "زائرة", "role": "زائرة", "model": "./humans/worshipper_woman.glb", "position": [-8.7, 0, 14.3], "rotationY": 2.65, "posture": "standing", "color": "#23252a", "colliderRadius": 0.42 },
+    { "id": "woman_ne1", "name": "زائرة", "role": "زائرة", "model": "./humans/worshipper_woman.glb", "position": [8.4, 0, 13.6], "rotationY": -2.72, "posture": "standing", "color": "#1c1e22", "colliderRadius": 0.42 },
+    { "id": "woman_ne2", "name": "زائرة", "role": "زائرة", "model": "./humans/worshipper_woman.glb", "position": [9.3, 0, 14.2], "rotationY": -2.62, "posture": "standing", "color": "#25272c", "colliderRadius": 0.42 },
+    { "id": "woman_in_w", "name": "مصلية", "role": "مصلية", "model": "./humans/worshipper_woman.glb", "position": [-12.2, 0, 2.8], "rotationY": 3.14, "posture": "standing", "color": "#1f2126", "colliderRadius": 0.42 },
+    { "id": "woman_in_e", "name": "مصلية", "role": "مصلية", "model": "./humans/worshipper_woman.glb", "position": [12.2, 0, 2.8], "rotationY": 3.14, "posture": "standing", "color": "#1f2126", "colliderRadius": 0.42 }
   ],
   "props": [
     {
       "id": "quran_shelf",
       "name": "دولاب مصاحف",
       "type": "quran_shelf",
-      "model": "/scene/quran_shelf.glb",
+      "model": "./scene/quran_shelf.glb",
       "position": [-4.2, 0, -3.2],
       "rotationY": 1.57,
       "size": [1.35, 1.55, 0.48],
@@ -154,7 +154,7 @@
       "id": "zamzam_cooler",
       "name": "حافظة زمزم",
       "type": "zamzam_cooler",
-      "model": "/scene/zamzam_cooler.glb",
+      "model": "./scene/zamzam_cooler.glb",
       "position": [4.3, 0, 1.8],
       "rotationY": -1.57,
       "size": [0.7, 1.15, 0.7],
@@ -164,34 +164,34 @@
     }
   ],
   "audio": {
-    "reverbIr": "/audio/haram_reverb_ir.wav",
+    "reverbIr": "./audio/haram_reverb_ir.wav",
     "gateZ": 6,
     "adhan": {
       "id": "adhan_madinah",
-      "url": "/audio/adhan_madinah.ogg",
+      "url": "./audio/adhan_madinah.ogg",
       "position": [0, 7.1, -10],
       "volume": 0.9,
       "refDistance": 14,
       "maxDistance": 65
     },
     "ambience": {
-      "url": "/audio/haram_ambience.ogg",
+      "url": "./audio/haram_ambience.ogg",
       "volume": 0.24
     },
     "recitations": [
-      { "id": "alfatiha", "title": "سورة الفاتحة", "url": "/audio/hudhaify_alfatiha.ogg", "inMushaf": true },
-      { "id": "alikhlas", "title": "سورة الإخلاص", "url": "/audio/hudhaify_alikhlas.ogg", "inMushaf": true },
-      { "id": "alfalaq", "title": "سورة الفلق", "url": "/audio/hudhaify_alfalaq.ogg", "inMushaf": true },
-      { "id": "annas", "title": "سورة الناس", "url": "/audio/hudhaify_annas.ogg", "inMushaf": true },
-      { "id": "yasin", "title": "سورة يس", "url": "/audio/hudhaify_yasin.ogg", "inMushaf": false },
-      { "id": "arrahman", "title": "سورة الرحمن", "url": "/audio/hudhaify_arrahman.ogg", "inMushaf": false },
-      { "id": "almulk", "title": "سورة الملك", "url": "/audio/hudhaify_almulk.ogg", "inMushaf": false }
+      { "id": "alfatiha", "title": "سورة الفاتحة", "url": "./audio/hudhaify_alfatiha.ogg", "inMushaf": true },
+      { "id": "alikhlas", "title": "سورة الإخلاص", "url": "./audio/hudhaify_alikhlas.ogg", "inMushaf": true },
+      { "id": "alfalaq", "title": "سورة الفلق", "url": "./audio/hudhaify_alfalaq.ogg", "inMushaf": true },
+      { "id": "annas", "title": "سورة الناس", "url": "./audio/hudhaify_annas.ogg", "inMushaf": true },
+      { "id": "yasin", "title": "سورة يس", "url": "./audio/hudhaify_yasin.ogg", "inMushaf": false },
+      { "id": "arrahman", "title": "سورة الرحمن", "url": "./audio/hudhaify_arrahman.ogg", "inMushaf": false },
+      { "id": "almulk", "title": "سورة الملك", "url": "./audio/hudhaify_almulk.ogg", "inMushaf": false }
     ],
     "spots": [
       {
         "id": "voice_uzbek",
         "label": "حديث الزوار الأوزبك",
-        "url": "/audio/voice_uzbek.ogg",
+        "url": "./audio/voice_uzbek.ogg",
         "position": [2.6, 1.55, 10.8],
         "radius": 4.5,
         "volume": 0.85
@@ -199,7 +199,7 @@
       {
         "id": "voice_tahfeez",
         "label": "حلقة التحفيظ",
-        "url": "/audio/voice_tahfeez.ogg",
+        "url": "./audio/voice_tahfeez.ogg",
         "position": [-6.6, 1.05, -8.2],
         "radius": 4.5,
         "volume": 0.85
