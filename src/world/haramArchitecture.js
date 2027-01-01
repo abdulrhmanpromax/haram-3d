@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import haramDetails from '../data/haramDetails.json';
 import { createHaramMaterials } from './materials.js';
+import { buildNabawiLandmarks } from './nabawiLandmarks.js';
 
 const DUMMY = new THREE.Object3D();
 const makeInstanced = (geo, mat, items, cast = true, recv = true) => {
@@ -40,29 +41,13 @@ function makeGateSignTexture(gate) {
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; return tex;
 }
 
-function buildCourtyard(group, config, mats, colliders) {
-  const { courtyard: cy } = config.scene, sp = haramDetails.umbrellaSpec, list = haramDetails.umbrellaPositions;
+function buildCourtyardFloor(group, config, mats) {
+  const { courtyard: cy } = config.scene;
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(cy.maxX - cy.minX, cy.maxZ - cy.minZ), mats.sahnMarble);
-  floor.rotation.x = -Math.PI / 2; floor.position.set((cy.minX + cy.maxX) / 2, 0, (cy.minZ + cy.maxZ) / 2);
-  floor.receiveShadow = true; group.add(floor);
-  const fabric = new THREE.MeshStandardMaterial({ color: '#f5efe2', roughness: 0.62, metalness: 0.02, side: THREE.DoubleSide, envMapIntensity: 0.72 });
-  const topR = sp.canopySpan / Math.SQRT2, canH = sp.canopyTopY - sp.canopyBottomY, poleH = sp.poleHeight - sp.baseHeight, ribs = [];
-  list.forEach(({ x, z }) => {
-    for (let k = 0; k < 4; k++) {
-      const a = Math.PI / 4 + (k * Math.PI) / 2;
-      ribs.push({ p: [x + Math.cos(a) * 1.72, sp.lightY + 0.64, z + Math.sin(a) * 1.72], look: [x + Math.cos(a) * 3.44, sp.canopyTopY - 0.04, z + Math.sin(a) * 3.44] });
-    }
-    colliders.push({ minX: x - sp.colliderHalf, maxX: x + sp.colliderHalf, minZ: z - sp.colliderHalf, maxZ: z + sp.colliderHalf });
-  });
-  group.add(
-    makeInstanced(new THREE.BoxGeometry(sp.baseSize, sp.baseHeight, sp.baseSize), mats.columnMarble, list.map(({ x, z }) => ({ p: [x, sp.baseHeight / 2, z] }))),
-    makeInstanced(new THREE.BoxGeometry(sp.baseSize + 0.08, 0.14, sp.baseSize + 0.08), mats.antiqueBrass, list.map(({ x, z }) => ({ p: [x, sp.baseHeight + 0.07, z] }))),
-    makeInstanced(new THREE.CylinderGeometry(sp.poleRadius, sp.poleRadius * 1.08, poleH, 12), mats.columnMarble, list.map(({ x, z }) => ({ p: [x, sp.baseHeight + poleH / 2, z] }))),
-    makeInstanced(new THREE.CylinderGeometry(topR, 0.36, canH, 4, 1, true), fabric, list.map(({ x, z }) => ({ p: [x, sp.canopyBottomY + canH / 2, z], r: [0, Math.PI / 4, 0] })), true, false),
-    makeInstanced(new THREE.CylinderGeometry(0.32, topR, 0.28, 4), fabric, list.map(({ x, z }) => ({ p: [x, sp.canopyTopY + 0.14, z], r: [0, Math.PI / 4, 0] })), true, false),
-    makeInstanced(new THREE.CylinderGeometry(0.42, 0.32, 0.16, 8), mats.chandelierGlow, list.map(({ x, z }) => ({ p: [x, sp.lightY, z] })), false, false),
-    makeInstanced(new THREE.BoxGeometry(0.08, 0.11, 3.68), mats.antiqueBrass, ribs, true, false)
-  );
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.set((cy.minX + cy.maxX) / 2, 0, (cy.minZ + cy.maxZ) / 2);
+  floor.receiveShadow = true;
+  group.add(floor);
 }
 
 function buildFacadeAndGate(group, config, mats) {
@@ -162,7 +147,13 @@ export function buildHaramArchitecture(config, renderer) {
   const box = new THREE.BoxGeometry(1, 1, 1);
   if (stiles.length) group.add(makeInstanced(box, mats.walnutWood, stiles, false, true));
   if (rails.length) group.add(makeInstanced(box, mats.antiqueBrass, rails, false, true));
-  buildCourtyard(group, config, mats, colliders);
+  buildCourtyardFloor(group, config, mats);
+  const landmarks = buildNabawiLandmarks(config, mats, haramDetails);
+  group.add(landmarks.group);
+  landmarks.umbrellaPositions.forEach(({ x, z }) => colliders.push({
+    minX: x - haramDetails.umbrellaSpec.colliderHalf, maxX: x + haramDetails.umbrellaSpec.colliderHalf,
+    minZ: z - haramDetails.umbrellaSpec.colliderHalf, maxZ: z + haramDetails.umbrellaSpec.colliderHalf,
+  }));
   const signMat = buildFacadeAndGate(group, config, mats);
   buildInterior(group, config, mats, colliders);
   return {

@@ -10,6 +10,7 @@ import { InteractionController } from './core/interaction.js';
 import { HaramAudio } from './audio/haramAudio.js';
 import { HaramHUD } from './ui/hud.js';
 import { loadHaramWorld } from './world/haramLoader.js';
+import { congregation } from './world/people.js';
 
 const canvas = document.getElementById('viewport');
 const entryScreen = document.getElementById('entry-screen');
@@ -39,6 +40,10 @@ const hud = new HaramHUD({
   initialTime: 'dhuhr',
   onTimeChange: (timeId) => lighting.setTimeOfDay(timeId),
   onInteract: () => interaction?.trigger(),
+  onPrayerToggle: () => {
+    if (congregation.prayer.active) { congregation.stopPrayer(); hud.showToast('توقفت الصلاة'); }
+    else { congregation.startPrayer(); hud.showToast('الصلاة جارية — تابع الصفوف'); }
+  },
   onAdhanToggle: async () => {
     const res = await audio?.toggleAdhan();
     if (res && !res.available) hud.showToast('ملف الأذان غير متوفر حالياً');
@@ -76,8 +81,10 @@ startBtn.addEventListener('click', () => {
   audio.start();
 });
 
+hud.setProgress(18);
 loadHaramWorld(scene, sceneConfig)
   .then((loaded) => {
+    hud.setProgress(100);
     world = loaded;
     player.setColliders(loaded.colliders);
     interaction.setInteractables(loaded.interactables);
@@ -92,9 +99,14 @@ loadHaramWorld(scene, sceneConfig)
     if (statusPill) statusPill.textContent = 'المشهد جاهز';
   });
 
+let lastPhase = 'idle';
 function animate() {
   requestAnimationFrame(animate);
   const dt = Math.min(clock.getDelta(), 0.05);
+  if (congregation.phase !== lastPhase) {
+    lastPhase = congregation.phase;
+    hud.setPrayer(congregation.prayer.active, congregation.phaseLabel);
+  }
   player.update(dt);
   lighting.update(dt);
   interaction.update(dt);
@@ -104,7 +116,26 @@ function animate() {
 }
 
 if (new URLSearchParams(window.location.search).has('debug')) {
-  window.__haram3d = { scene, get world() { return world; }, camera: cinemaCamera.camera, player };
+  window.__haram3d = {
+    scene, camera: cinemaCamera.camera, player, congregation, hud, lighting,
+    get world() { return world; },
+    fly(x, y, z, yaw, pitch = 0) {
+      player.position.set(x, y, z);
+      player.yaw = yaw; player.pitch = pitch;
+      cinemaCamera.standHeight = y; cinemaCamera.currentHeight = y;
+      cinemaCamera.setLookTarget(yaw, pitch);
+      cinemaCamera.update(0.016, { position: player.position, speedRatio: 0, isSitting: false });
+    },
+    look(x, z, yaw, pitch = 0) {
+      player.position.set(x, 1.66, z);
+      player.yaw = yaw; player.pitch = pitch;
+      cinemaCamera.setLookTarget(yaw, pitch);
+      cinemaCamera.update(0.016, { position: player.position, speedRatio: 0, isSitting: false });
+    },
+    setTime(id) { lighting.setTimeOfDay(id); hud.setTimeActive(id); },
+    pray(on = true) { if (on) congregation.startPrayer(); else congregation.stopPrayer(); },
+    poseNow(name) { congregation.rows.forEach((p) => p.setState('pray', { pose: name, dur: 0.01 })); congregation.imam?.setState('pray', { pose: name, dur: 0.01 }); },
+  };
 }
 
 animate();

@@ -133,6 +133,30 @@
         transform: translateY(0);
       }
 
+      #load-bar {
+        position: relative;
+        width: 100%;
+        height: 4px;
+        margin-top: 1rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.09);
+        overflow: hidden;
+      }
+
+      #load-bar span {
+        display: block;
+        width: 8%;
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #c69d4f, #ecd08b);
+        transition: width 0.4s ease;
+      }
+
+      #load-bar.is-done {
+        opacity: 0;
+        transition: opacity 0.6s ease;
+      }
+
       #start-btn:focus-visible,
       .hud-btn:focus-visible,
       .dpad-btn:focus-visible {
@@ -193,12 +217,20 @@
         bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
         inset-inline-end: max(1.25rem, env(safe-area-inset-right, 0px));
         display: flex;
-        gap: 0.65rem;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0.5rem;
+        max-width: min(92vw, 560px);
+        padding: 0.45rem;
+        border-radius: 18px;
+        background: rgba(9, 22, 17, 0.5);
+        border: 1px solid rgba(212, 175, 100, 0.22);
+        backdrop-filter: blur(10px);
         pointer-events: auto;
       }
 
       .hud-btn {
-        min-inline-size: 108px;
+        min-inline-size: 92px;
         min-block-size: var(--target-size);
         padding: 0.65rem 1.15rem;
         border-radius: 14px;
@@ -257,6 +289,65 @@
         background: rgba(212, 175, 100, 0.35);
       }
 
+      .hud-btn-primary {
+        background: linear-gradient(135deg, #c69d4f, #9c742e);
+        border-color: rgba(236, 208, 139, 0.7);
+        color: #12190f;
+      }
+
+      .hud-btn-primary[aria-pressed='true'] {
+        background: linear-gradient(135deg, #7fc9a2, #3f8f68);
+        color: #08130d;
+      }
+
+      .hud-btn-ghost {
+        min-inline-size: 44px;
+        font-weight: 700;
+      }
+
+      #help-card {
+        position: fixed;
+        bottom: calc(max(1.25rem, env(safe-area-inset-bottom, 0px)) + 4.6rem);
+        inset-inline-end: max(1.25rem, env(safe-area-inset-right, 0px));
+        z-index: 12;
+        width: min(84vw, 320px);
+        padding: 1rem 1.1rem;
+        border-radius: 16px;
+        background: rgba(9, 22, 17, 0.94);
+        border: 1px solid rgba(212, 175, 100, 0.35);
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(10px);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(6px);
+        transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+        pointer-events: auto;
+      }
+
+      #help-card.is-open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      #help-card h2 {
+        margin: 0 0 0.5rem;
+        font-size: 0.95rem;
+        color: var(--gold-bright);
+      }
+
+      #help-card ul {
+        margin: 0;
+        padding-inline-start: 1.1rem;
+        font-size: 0.84rem;
+        line-height: 1.9;
+        color: var(--text-muted);
+      }
+
+      #help-card b {
+        color: var(--text-main);
+      }
+
       .dpad-up { grid-area: 1 / 2; }
       .dpad-left { grid-area: 2 / 1; }
       .dpad-right { grid-area: 2 / 3; }
@@ -275,8 +366,9 @@
           بإضاءة سينمائية وحركة واقعية.
         </p>
         <button id="start-btn" type="button">ابدأ الجولة</button>
+        <div id="load-bar" role="progressbar" aria-label="جارٍ تجهيز المسجد"><span></span></div>
         <div class="entry-hints">
-          WASD أو الأسهم للمشي • السحب بالفأرة للالتفات • F لقفل المؤشر • C للجلوس والقيام
+          WASD أو الأسهم للمشي · السحب بالفأرة للالتفات · C للجلوس والقيام · E للتفاعل
         </div>
       </div>
     </section>
@@ -293,9 +385,27 @@
       </div>
 
       <div class="action-bar">
+        <button id="prayer-btn" class="hud-btn hud-btn-primary" type="button" aria-pressed="false">
+          الصلاة
+        </button>
         <button id="sit-btn" class="hud-btn" type="button" aria-pressed="false">
           جلوس
         </button>
+        <button id="help-btn" class="hud-btn hud-btn-ghost" type="button" aria-expanded="false">
+          ؟
+        </button>
+      </div>
+
+      <div id="help-card" aria-hidden="true">
+        <h2>داخل المسجد</h2>
+        <ul>
+          <li><b>WASD</b> أو الأسهم — المشي</li>
+          <li><b>سحب الفأرة</b> — الالتفات</li>
+          <li><b>F</b> — تثبيت المؤشر</li>
+          <li><b>C</b> — الجلوس والقيام</li>
+          <li><b>E</b> — التفاعل مع المصاحف وحلقات التحفيظ وماء زمزم</li>
+          <li><b>الصلاة</b> — تبدأ صلاة جماعة في الصفوف</li>
+        </ul>
       </div>
     </div>
 

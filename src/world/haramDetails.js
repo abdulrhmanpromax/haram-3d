@@ -117,6 +117,12 @@ function buildPropsAndSignage(group, mats, opts, colliders, interactables, marke
   const ringGeo = new THREE.RingGeometry(0.42, 0.56, 28), ringMat = new THREE.MeshBasicMaterial({ color: '#e6c26b', transparent: true, opacity: 0.65, side: THREE.DoubleSide });
   const addRahl = ([rx, , rz], ry) => { [-0.6, 0.6].forEach((tz) => rahls.push({ p: [rx, 0.14, rz], r: [0, ry, tz], s: [0.022, 0.34, 0.24] })); [-1, 1].forEach((s) => { const p = toWorld(rx, rz, ry, s * 0.072, 0.23, 0); covers.push({ p, r: [0, ry, s * 0.48], s: [0.16, 0.012, 0.23] }); pages.push({ p: [p[0], p[1] + 0.011, p[2]], r: [0, ry, s * 0.48], s: [0.148, 0.012, 0.215] }); }); };
   const spawnSit = (id, pos, ry, color, glb) => {
+    if (opts.spawnHuman) {
+      opts.spawnHuman({ position: pos, rotationY: ry, posture: 'read', kind: 'scholar', seed: pos[0] * 3.1 + pos[2] });
+      colliders.push({ minX: pos[0] - 0.34, maxX: pos[0] + 0.34, minZ: pos[2] - 0.34, maxZ: pos[2] + 0.34 });
+      shadows.push({ p: [pos[0], 0.015, pos[2]], s: [sitSz, 1, sitSz] });
+      return;
+    }
     const a = glb && cloneGroundedGlb ? cloneGroundedGlb(glb, { posture: 'sitting' }) : makeHumanPlaceholder({ posture: 'sitting', color }, 'human');
     a.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
     const h = new THREE.Group(); h.position.set(...pos); h.rotation.y = ry || 0; h.userData = { id, kind: 'human' }; h.add(a); group.add(h);
@@ -128,7 +134,7 @@ function buildPropsAndSignage(group, mats, opts, colliders, interactables, marke
     if (!existingHumans.some((h) => Math.hypot(h.position[0] - tp[0], h.position[2] - tp[2]) < 0.5)) spawnSit(`${c.id}_teacher`, tp, c.teacher.rotationY, '#e3ddd0', teacherGlb);
     if (c.teacherRahl) addRahl(c.teacherRahl, c.teacher.rotationY || 0);
     (c.students || []).forEach((st, i) => {
-      if (seatedStudentGlb && buildInstancedGlb) { stInst.push({ pos: st.position, rotY: st.rotationY || 0 }); colliders.push({ minX: st.position[0] - 0.34, maxX: st.position[0] + 0.34, minZ: st.position[2] - 0.34, maxZ: st.position[2] + 0.34 }); shadows.push({ p: [st.position[0], 0.015, st.position[2]], s: [sitSz, 1, sitSz] }); }
+      if (!opts.spawnHuman && seatedStudentGlb && buildInstancedGlb) { stInst.push({ pos: st.position, rotY: st.rotationY || 0 }); colliders.push({ minX: st.position[0] - 0.34, maxX: st.position[0] + 0.34, minZ: st.position[2] - 0.34, maxZ: st.position[2] + 0.34 }); shadows.push({ p: [st.position[0], 0.015, st.position[2]], s: [sitSz, 1, sitSz] }); }
       else spawnSit(st.id, st.position, st.rotationY, STUDENT_COLORS[i % STUDENT_COLORS.length]);
       if (st.rahl) addRahl(st.rahl, st.rotationY || 0);
     });

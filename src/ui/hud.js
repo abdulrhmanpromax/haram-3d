@@ -37,7 +37,7 @@ const el = (tag, attrs = {}, text = '') => {
 };
 
 export class HaramHUD {
-  constructor({ onAdhanToggle, onTimeChange, onInteract, initialTime = 'dhuhr' }) {
+  constructor({ onAdhanToggle, onTimeChange, onInteract, onPrayerToggle, initialTime = 'dhuhr' }) {
     this.onCloseQuran = null; this.toastTimer = null; this.currentSurahIdx = 0;
     this.playingId = null; this.reverbOn = true; this.reciteCtx = null; this.dryGain = null; this.wetGain = null;
     this.audioEl = new Audio(); this.audioEl.preload = 'none';
@@ -60,6 +60,17 @@ export class HaramHUD {
     this.reciteBtn = el('button', { id: 'recite-btn', type: 'button', class: 'hud-btn', 'aria-pressed': 'false' }, 'تلاوة الحرم');
     this.reciteBtn.addEventListener('click', (e) => { e.stopPropagation(); this.reciteMenu.classList.toggle('is-open'); });
     root.querySelector('.action-bar')?.prepend(this.adhanBtn, this.reciteBtn);
+
+    this.prayerBtn = document.getElementById('prayer-btn');
+    this.prayerBtn?.addEventListener('click', (e) => { e.stopPropagation(); onPrayerToggle?.(); });
+    this.helpBtn = document.getElementById('help-btn');
+    this.helpCard = document.getElementById('help-card');
+    this.helpBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = this.helpCard.classList.toggle('is-open');
+      this.helpBtn.setAttribute('aria-expanded', String(open));
+      this.helpCard.setAttribute('aria-hidden', String(!open));
+    });
 
     this.promptBtn = el('button', { id: 'interact-prompt', type: 'button' });
     this.promptBtn.addEventListener('click', (e) => { e.stopPropagation(); onInteract?.(); });
@@ -154,6 +165,25 @@ export class HaramHUD {
     bas.textContent = surah.basmalah ? 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ' : ''; bas.style.display = surah.basmalah ? 'block' : 'none';
     this.modal.querySelector('.quran-verses').textContent = surah.ayat.join(' ');
     this.#syncAudioUI();
+  }
+
+  setPrayer(active, phaseLabel = '') {
+    if (!this.prayerBtn) return;
+    this.prayerBtn.textContent = active ? `الصلاة: ${phaseLabel || 'جارية'}` : 'الصلاة';
+    this.prayerBtn.setAttribute('aria-pressed', String(active));
+  }
+
+  setProgress(pct) {
+    const bar = document.getElementById('load-bar');
+    if (!bar) return;
+    const span = bar.querySelector('span');
+    if (span) span.style.width = `${Math.max(8, Math.min(100, Math.round(pct)))}%`;
+    if (pct >= 100) bar.classList.add('is-done');
+  }
+
+  setStatus(text) {
+    const pill = document.getElementById('status-pill');
+    if (pill) pill.textContent = text;
   }
 
   setPrompt(target) { this.promptBtn.classList.toggle('is-visible', Boolean(target)); if (target) this.promptBtn.textContent = target.label; }

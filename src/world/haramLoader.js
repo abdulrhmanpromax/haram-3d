@@ -6,6 +6,7 @@ import haramDetails from '../data/haramDetails.json';
 import { buildHaramArchitecture } from './haramArchitecture.js';
 import { buildHaramDetails, createHumanLifeController } from './haramDetails.js';
 import { createHaramMaterials } from './materials.js';
+import { congregation, makeVariant } from './people.js';
 const HUMAN_HEIGHT_M = 1.74;
 const _pq = new THREE.Quaternion();
 function rotateBoneWorld(bone, axisWorld, angle) {
@@ -179,17 +180,18 @@ export async function loadHaramWorld(scene, config, options = {}) {
     const r = item.colliderRadius || 0.45; pushBoxCol(colliders, item.position, [r * 2, r * 2]);
     if (item.interactionPoint) { const ring = new THREE.Mesh(ringGeo, ringMat); ring.rotation.x = -Math.PI / 2; ring.position.set(item.position[0], 0.025, item.position[2]); group.add(ring); markers.push(ring); interactables.push(holder); }
   };
-  const hGroups = new Map();
-  for (const h of config.humans || []) { if (h.interactionPoint) await placeSingle(h, 'human'); else { if (!hGroups.has(h.model)) hGroups.set(h.model, []); hGroups.get(h.model).push(h); } }
-  for (const [url, list] of hGroups) {
-    const loaded = await loadGlb(url);
-    if (loaded && !loaded.animations.length && list.length > 1) {
-      group.add(buildInstancedGlb(loaded, list.map((h) => ({ pos: h.position, rotY: h.rotationY, scale: h.scale })), { ground: true }).group);
-      list.forEach((h) => pushBoxCol(colliders, h.position, [(h.colliderRadius || 0.42) * 2, (h.colliderRadius || 0.42) * 2]));
-    } else for (const h of list) await placeSingle(h, 'human');
-  }
+  congregation.buildCrowd(config, haramDetails);
+  group.add(congregation.group);
   await Promise.all((config.props || []).map((p) => placeSingle(p, 'prop')));
-  const details = buildHaramDetails({ renderer: options.renderer, existingHumans: config.humans || [], humanLife, makeHumanPlaceholder: (item) => makePlaceholder(item, 'human', mats), seatedStudentGlb, teacherGlb, buildInstancedGlb, cloneGroundedGlb });
+  const details = buildHaramDetails({
+    renderer: options.renderer, existingHumans: config.humans || [], humanLife,
+    makeHumanPlaceholder: (item) => makePlaceholder(item, 'human', mats),
+    seatedStudentGlb, teacherGlb, buildInstancedGlb, cloneGroundedGlb,
+    spawnHuman: ({ position, rotationY, posture, kind, seed }) => {
+      const p = congregation.spawn({ variant: makeVariant(seed || 0, kind || 'scholar'), position, rotationY, posture, kind, seed: seed || 1 });
+      return p;
+    },
+  });
   group.add(details.group); colliders.push(...details.colliders); interactables.push(...details.interactables); markers.push(...details.markers);
   const warmLight = scene.children.find((o) => o.isPointLight && o.position.z < 0) || null;
   const applyLighting = (glow, color) => { arch?.setLightingState(glow, color); details.setLightingState(glow); chandMats.forEach((m) => { m.emissiveIntensity = Math.max(0.25, glow ?? 1); if (color) m.emissive.copy(color); }); };
@@ -199,7 +201,7 @@ export async function loadHaramWorld(scene, config, options = {}) {
   return {
     group, colliders, interactables, usedFallback: !hallGlb, setLightingState: applyLighting,
     update(dt) {
-      pulseTime += dt; humanLife.update(dt); details.update(dt);
+      pulseTime += dt; humanLife.update(dt); details.update(dt); congregation.update(dt);
       const s = 1 + Math.sin(pulseTime * 2.4) * 0.07;
       for (let i = 0; i < markers.length; i++) markers[i].scale.setScalar(s);
       if (!options.lighting && warmLight) applyLighting(THREE.MathUtils.clamp(0.28 + ((warmLight.intensity - 7) / 25) * 2.07, 0.28, 2.35), warmLight.color);

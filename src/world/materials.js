@@ -104,23 +104,31 @@ function buildSahnMarble(aniso) {
   return mat;
 }
 
-function buildHaramCarpet(aniso, rep = [10, 12], tint = '#ffffff') {
+function buildHaramCarpet(aniso, rep = [16, 24], tint = '#ffffff') {
   const map = makeCanvasTex('carpet_albedo', 512, aniso, rep, true, (ctx, s) => {
-    ctx.fillStyle = '#7f8c63'; ctx.fillRect(0, 0, s, s);
-    ctx.fillStyle = '#88956c'; ctx.fillRect(0, 32, s, s - 64);
-    for (let y = 0; y < s; y += 3) { ctx.fillStyle = y % 6 === 0 ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.05)'; ctx.fillRect(0, y, s, 1.5); }
-    [10, s - 42].forEach((y) => {
-      ctx.fillStyle = '#e9e2c6'; ctx.fillRect(0, y, s, 6);
-      ctx.fillStyle = '#c9a24a'; ctx.fillRect(0, y + 8, s, 3);
-    });
+    // one prayer rug per tile: green field, cream and red borders, a mihrab arch
+    ctx.fillStyle = '#2f6b45'; ctx.fillRect(0, 0, s, s);
+    ctx.fillStyle = '#2b6140';
+    for (let y = 0; y < s; y += 4) { ctx.fillRect(0, y, s, 2); }
+    ctx.fillStyle = '#e8dfc4'; ctx.fillRect(0, 0, s, 10); ctx.fillRect(0, s - 10, s, 10);
+    ctx.fillStyle = '#a8412f'; ctx.fillRect(0, 10, s, 7); ctx.fillRect(0, s - 17, s, 7);
+    ctx.strokeStyle = '#d8c99f'; ctx.lineWidth = 5; ctx.strokeRect(26, 26, s - 52, s - 52);
+    ctx.strokeStyle = '#9c3a2b'; ctx.lineWidth = 3; ctx.strokeRect(38, 38, s - 76, s - 76);
+    // mihrab arch
+    ctx.beginPath();
+    ctx.moveTo(96, s - 62); ctx.lineTo(96, 150);
+    ctx.quadraticCurveTo(256, 46, 416, 150);
+    ctx.lineTo(416, s - 62);
+    ctx.strokeStyle = '#d8c99f'; ctx.lineWidth = 6; ctx.stroke();
+    ctx.fillStyle = 'rgba(24,58,38,0.55)';
+    ctx.fill();
+    ctx.fillStyle = '#c9a24a';
+    for (let i = 0; i < 5; i++) { ctx.fillRect(150 + i * 56, s - 90, 24, 6); }
   });
   const bumpMap = makeCanvasTex('carpet_bump', 256, aniso, [24, 24], false, (ctx, s) => {
     for (let y = 0; y < s; y += 2) for (let x = 0; x < s; x += 2) { const v = 108 + ((x * 29 + y * 53) % 42); ctx.fillStyle = `rgb(${v},${v},${v})`; ctx.fillRect(x, y, 2, 2); }
   });
-  const mat = new THREE.MeshStandardMaterial({ color: tint, map, bumpMap, bumpScale: 0.012, roughness: 0.92, metalness: 0, envMapIntensity: 0.35 });
-  loadOptionalTex('./textures/carpet.png', aniso, rep, true).then((tex) => {
-    if (tex) { mat.map = tex; mat.needsUpdate = true; }
-  });
+  const mat = new THREE.MeshStandardMaterial({ color: tint, map, bumpMap, bumpScale: 0.012, roughness: 0.94, metalness: 0, envMapIntensity: 0.3 });
   return mat;
 }
 
@@ -151,7 +159,7 @@ export function createHaramMaterials(renderer) {
 
   const materials = {
     sahnMarble: buildSahnMarble(aniso),
-    haramCarpet: buildHaramCarpet(aniso, [10, 12], '#ffffff'),
+    haramCarpet: buildHaramCarpet(aniso, [14, 20], '#ffffff'),
     rawdahCarpet: buildHaramCarpet(aniso, [4, 4], '#d7e8c8'),
     columnMarble: new THREE.MeshStandardMaterial({ map: columnMap, roughness: 0.28, metalness: 0.02, envMapIntensity: 1.05 }),
     antiqueBrass,
