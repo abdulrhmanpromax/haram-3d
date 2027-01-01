@@ -42,7 +42,12 @@ export class PlayerController {
 
   activate() {
     this.isActive = true;
-    this.#requestPointerLockSafe();
+    // Pointer lock is opt-in (F) so the HUD stays clickable; drag-to-look is the default.
+  }
+
+  #togglePointerLock() {
+    if (document.pointerLockElement === this.canvas) document.exitPointerLock?.();
+    else this.#requestPointerLockSafe();
   }
 
   toggleSit() {
@@ -74,6 +79,7 @@ export class PlayerController {
   #bindEvents(touchButtons = []) {
     const onKey = (e, down) => {
       if (down && e.code === 'KeyC' && !e.repeat && this.isActive) return this.toggleSit();
+      if (down && e.code === 'KeyF' && !e.repeat && this.isActive) return this.#togglePointerLock();
       if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') this.isBrisk = down;
       const dir = MOVE_KEYS[e.code];
       if (dir && (!down || this.isActive)) this.input[dir] = down;
@@ -94,9 +100,6 @@ export class PlayerController {
 
     this.canvas.addEventListener('pointerdown', (e) => {
       if (!this.isActive) return;
-      if (e.pointerType === 'mouse' && document.pointerLockElement !== this.canvas) {
-        this.#requestPointerLockSafe();
-      }
       if (this.dragId === null) {
         this.dragId = e.pointerId;
         this.lastX = e.clientX;

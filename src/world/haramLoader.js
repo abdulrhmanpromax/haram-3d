@@ -6,6 +6,43 @@ import haramDetails from '../data/haramDetails.json';
 import { buildHaramArchitecture } from './haramArchitecture.js';
 import { buildHaramDetails, createHumanLifeController } from './haramDetails.js';
 import { createHaramMaterials } from './materials.js';
+const HUMAN_HEIGHT_M = 1.74;
+const _pq = new THREE.Quaternion();
+function rotateBoneWorld(bone, axisWorld, angle) {
+  if (!bone?.parent) return;
+  bone.parent.getWorldQuaternion(_pq);
+  const q = new THREE.Quaternion().setFromAxisAngle(axisWorld, angle);
+  bone.quaternion.premultiply(_pq.clone().invert().multiply(q).multiply(_pq));
+  bone.updateMatrixWorld(true);
+}
+// Rigs ship in a T/A-pose with no animation clips: drop the arms to a natural rest pose.
+function poseHumanRest(root) {
+  const pairs = [['upperarm_l', 'lowerarm_l'], ['upperarm_r', 'lowerarm_r']];
+  const up = root.getObjectByName('upperarm_l') || root.getObjectByName('upperarm_r');
+  if (!up) return;
+  root.updateMatrixWorld(true);
+  const down = new THREE.Vector3(0, -1, 0), a = new THREE.Vector3(), b = new THREE.Vector3(), axis = new THREE.Vector3();
+  for (const [upper, lower] of pairs) {
+    const upBone = root.getObjectByName(upper), lowBone = root.getObjectByName(lower);
+    if (!upBone || !lowBone) continue;
+    a.setFromMatrixPosition(upBone.matrixWorld); b.setFromMatrixPosition(lowBone.matrixWorld);
+    const dir = b.sub(a).normalize();
+    if (Math.abs(dir.y) > 0.45) continue; // already posed, leave it alone
+    axis.crossVectors(dir, down);
+    if (axis.lengthSq() < 1e-6) continue;
+    axis.normalize();
+    rotateBoneWorld(upBone, axis, 1.22);
+    rotateBoneWorld(lowBone, axis, 0.22);
+  }
+}
+// Character rigs are authored ~3 units tall while the architecture is in metres.
+function normalizeHumanHeight(root) {
+  if (!root.getObjectByName('upperarm_l')) return;
+  const box = new THREE.Box3().setFromObject(root), h = box.max.y - box.min.y;
+  if (!isFinite(h) || h < 1.95) return;
+  root.scale.multiplyScalar(HUMAN_HEIGHT_M / h);
+  root.updateMatrixWorld(true);
+}
 const GLB_MAGIC = 0x46546c67, DUMMY = new THREE.Object3D(), VEC = new THREE.Vector3(), REL = new THREE.Matrix4(), INV = new THREE.Matrix4();
 const ITEM_ACTION_MAP = { quran_shelf: 'quran', tahfeez_teacher: 'tahfeez', zamzam_cooler: 'zamzam' };
 const stdMat = (c, r, m = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
@@ -65,7 +102,7 @@ export async function loadHaramWorld(scene, config, options = {}) {
       if (!res.ok) return null;
       const buf = await res.arrayBuffer();
       if (buf.byteLength < 12 || new DataView(buf).getUint32(0, true) !== GLB_MAGIC) return null;
-      return await new Promise((resolve) => loader.parse(buf, '', (g) => resolve({ scene: g.scene, animations: g.animations || [] }), () => resolve(null)));
+      return await new Promise((resolve) => loader.parse(buf, '', (g) => { poseHumanRest(g.scene); normalizeHumanHeight(g.scene); resolve({ scene: g.scene, animations: g.animations || [] }); }, () => resolve(null)));
     }).catch(() => null);
     glbCache.set(url, task); return task;
   };
@@ -83,8 +120,8 @@ export async function loadHaramWorld(scene, config, options = {}) {
     return { group: out, box };
   };
   const cloneGroundedGlb = (loaded, item) => {
-    const asset = cloneSkeleton(loaded.scene), sc = toScale3(item.scale), { box } = bakeGlbParts(loaded.scene, bakeCache);
-    asset.scale.set(...sc); if (isFinite(box.min.y) && Math.abs(box.min.y) < 10) asset.position.y -= box.min.y * sc[1];
+    const asset = cloneSkeleton(loaded.scene), sc = toScale3(item.scale), { box } = bakeGlbParts(loaded.scene, bakeCache), base = loaded.scene.scale;
+    asset.scale.set(base.x * sc[0], base.y * sc[1], base.z * sc[2]); if (isFinite(box.min.y) && Math.abs(box.min.y) < 10) asset.position.y -= box.min.y * sc[1];
     enableShadows(asset); return asset;
   };
   const archCfg = config.architecture || {}, circles = haramDetails.tahfeezCircles || [];

@@ -12,7 +12,7 @@
     "axisNote": "+Z شمالاً (الساحة الشمالية)، -Z جنوباً (اتجاه القبلة)"
   },
   "scene": {
-    "hallModel": "./scene/haram_hall.glb",
+    "hallModel": "./scene/haram_hall_prototype.glb",
     "bounds": {
       "minX": -15.4,
       "maxX": 15.4,
@@ -118,7 +118,7 @@
     { "id": "worshipper_6", "name": "مصلي", "role": "مصلي", "model": "./humans/worshipper.glb", "position": [-2.6, 0, -11.8], "rotationY": 3.14, "posture": "standing", "color": "#dfd9cd", "colliderRadius": 0.42 },
     { "id": "worshipper_7", "name": "مصلي", "role": "مصلي", "model": "./humans/worshipper.glb", "position": [-7.5, 0, -3.4], "rotationY": 3.14, "posture": "standing", "color": "#e4dfd4", "colliderRadius": 0.42 },
     { "id": "worshipper_8", "name": "مصلي", "role": "مصلي", "model": "./humans/worshipper.glb", "position": [7.6, 0, -3.4], "rotationY": 3.14, "posture": "standing", "color": "#e0dad0", "colliderRadius": 0.42 },
-    { "id": "worshipper_cy1", "name": "زائر في الساحة", "role": "زائر", "model": "./humans/worshipper.glb", "position": [-3.2, 0, 12.6], "rotationY": 2.82, "posture": "standing", "color": "#e6e1d6", "colliderRadius": 0.42 },
+    { "id": "worshipper_cy1", "name": "زائر في الساحة", "role": "زائر", "model": "./humans/worshipper.glb", "position": [-6.4, 0, 11.6], "rotationY": 2.82, "posture": "standing", "color": "#e6e1d6", "colliderRadius": 0.42 },
     { "id": "worshipper_cy2", "name": "زائر في الساحة", "role": "زائر", "model": "./humans/worshipper.glb", "position": [6.8, 0, 14.8], "rotationY": -2.55, "posture": "standing", "color": "#dcd6ca", "colliderRadius": 0.42 },
     { "id": "praying_1", "name": "مصلي ساجد", "role": "مصلي", "model": "./humans/praying_man.glb", "position": [-3.2, 0, -17.6], "rotationY": 3.14, "posture": "prostrating", "color": "#e6e1d7", "colliderRadius": 0.48 },
     { "id": "praying_2", "name": "مصلي ساجد", "role": "مصلي", "model": "./humans/praying_man.glb", "position": [-1.5, 0, -17.6], "rotationY": 3.14, "posture": "prostrating", "color": "#dfd9ce", "colliderRadius": 0.48 },

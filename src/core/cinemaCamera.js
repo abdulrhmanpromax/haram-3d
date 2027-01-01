@@ -14,7 +14,7 @@ export function createCinemaRenderer(canvas) {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.02;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
 
   const origRender = renderer.render.bind(renderer);
   const origSetSize = renderer.setSize.bind(renderer);
@@ -26,7 +26,7 @@ export function createCinemaRenderer(canvas) {
     composer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     composer.setSize(w, h);
     renderPass = new RenderPass(scene, camera);
-    bloomPass = new UnrealBloomPass(new THREE.Vector2(Math.max(1, w >> 1), Math.max(1, h >> 1)), 0.28, 0.4, 0.9);
+    bloomPass = new UnrealBloomPass(new THREE.Vector2(Math.max(1, w >> 1), Math.max(1, h >> 1)), 0.2, 0.32, 0.95);
     composer.addPass(renderPass);
     composer.addPass(bloomPass);
     composer.addPass(new OutputPass());
@@ -53,7 +53,7 @@ export function createCinemaRenderer(canvas) {
 
 const TIME_PRESETS = {
   fajr: { sky: '#243756', fogCol: '#354866', fog: 0.0145, env: 0.26, exp: 0.96, hSky: '#6d8cb8', hGnd: '#2b221a', hInt: 0.36, sCol: '#f2a86b', sInt: 1.08, sPos: [26, 8.5, 14], wCol: '#ffd082', wInt: 22, glow: 1.65 },
-  dhuhr: { sky: '#ebe1cf', fogCol: '#ece2d0', fog: 0.0085, env: 0.36, exp: 1.02, hSky: '#ffefd4', hGnd: '#6b533b', hInt: 0.46, sCol: '#fff0cf', sInt: 3.15, sPos: [10, 17, 24], wCol: '#ffdfa8', wInt: 13.5, glow: 0.85 },
+  dhuhr: { sky: '#ded4c1', fogCol: '#dfd5c2', fog: 0.0092, env: 0.28, exp: 0.84, hSky: '#f2e4c8', hGnd: '#5b472f', hInt: 0.34, sCol: '#fff0cf', sInt: 1.55, sPos: [10, 17, 24], wCol: '#ffdfa8', wInt: 7.5, glow: 0.62 },
   maghrib: { sky: '#c6744c', fogCol: '#d68960', fog: 0.0135, env: 0.30, exp: 0.98, hSky: '#f0a66c', hGnd: '#3f2a1d', hInt: 0.42, sCol: '#ff853d', sInt: 2.25, sPos: [-24, 8, 16], wCol: '#ffc970', wInt: 24, glow: 1.85 },
   night: { sky: '#0b1426', fogCol: '#121d34', fog: 0.016, env: 0.16, exp: 0.94, hSky: '#233554', hGnd: '#16120e', hInt: 0.24, sCol: '#88ace0', sInt: 0.42, sPos: [-12, 22, 18], wCol: '#ffc062', wInt: 30, glow: 2.25 },
 };
