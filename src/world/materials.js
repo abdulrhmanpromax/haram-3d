@@ -104,26 +104,43 @@ function buildSahnMarble(aniso) {
   return mat;
 }
 
-function buildHaramCarpet(aniso, rep = [16, 24], tint = '#ffffff') {
-  const map = makeCanvasTex('carpet_albedo', 512, aniso, rep, true, (ctx, s) => {
-    // one prayer rug per tile: green field, cream and red borders, a mihrab arch
-    ctx.fillStyle = '#2f6b45'; ctx.fillRect(0, 0, s, s);
-    ctx.fillStyle = '#2b6140';
+function buildHaramCarpet(aniso, rep = [16, 24], tint = '#ffffff', pal = {}, tag = 'haram') {
+  const field = pal.field || '#8d2a22';
+  const fieldAlt = pal.fieldAlt || '#7a221b';
+  const edge = pal.edge || '#efe3c4';
+  const line = pal.line || '#2f6b45';
+  const orn = pal.orn || '#e6cf9a';
+  const map = makeCanvasTex(`carpet_albedo_${tag}`, 512, aniso, rep, true, (ctx, s) => {
+    // one prayer rug per tile: deep red field, cream + green borders, a mihrab head and a medallion
+    ctx.fillStyle = field; ctx.fillRect(0, 0, s, s);
+    ctx.fillStyle = fieldAlt;
     for (let y = 0; y < s; y += 4) { ctx.fillRect(0, y, s, 2); }
-    ctx.fillStyle = '#e8dfc4'; ctx.fillRect(0, 0, s, 10); ctx.fillRect(0, s - 10, s, 10);
-    ctx.fillStyle = '#a8412f'; ctx.fillRect(0, 10, s, 7); ctx.fillRect(0, s - 17, s, 7);
-    ctx.strokeStyle = '#d8c99f'; ctx.lineWidth = 5; ctx.strokeRect(26, 26, s - 52, s - 52);
-    ctx.strokeStyle = '#9c3a2b'; ctx.lineWidth = 3; ctx.strokeRect(38, 38, s - 76, s - 76);
-    // mihrab arch
+    ctx.fillStyle = edge; ctx.fillRect(0, 0, s, 12); ctx.fillRect(0, s - 12, s, 12);
+    ctx.fillStyle = line; ctx.fillRect(0, 12, s, 6); ctx.fillRect(0, s - 18, s, 6);
+    ctx.strokeStyle = edge; ctx.lineWidth = 5; ctx.strokeRect(26, 26, s - 52, s - 52);
+    ctx.strokeStyle = orn; ctx.lineWidth = 2; ctx.strokeRect(37, 37, s - 74, s - 74);
+    ctx.fillStyle = orn;
+    [[46, 46], [s - 46, 46], [46, s - 46], [s - 46, s - 46]].forEach(([cx, cy]) => {
+      ctx.beginPath(); ctx.arc(cx, cy, 9, 0, Math.PI * 2); ctx.fill();
+    });
     ctx.beginPath();
-    ctx.moveTo(96, s - 62); ctx.lineTo(96, 150);
-    ctx.quadraticCurveTo(256, 46, 416, 150);
-    ctx.lineTo(416, s - 62);
-    ctx.strokeStyle = '#d8c99f'; ctx.lineWidth = 6; ctx.stroke();
-    ctx.fillStyle = 'rgba(24,58,38,0.55)';
-    ctx.fill();
-    ctx.fillStyle = '#c9a24a';
-    for (let i = 0; i < 5; i++) { ctx.fillRect(150 + i * 56, s - 90, 24, 6); }
+    ctx.moveTo(96, 96); ctx.lineTo(96, 152);
+    ctx.quadraticCurveTo(256, 40, 416, 152);
+    ctx.lineTo(416, 96);
+    ctx.strokeStyle = edge; ctx.lineWidth = 6; ctx.stroke();
+    ctx.fillStyle = 'rgba(22,54,36,0.28)'; ctx.fill();
+    const mx = s / 2, my = s * 0.62;
+    ctx.strokeStyle = orn; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(mx, my, s * 0.19, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(mx, my, s * 0.11, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = 'rgba(232,207,148,0.45)';
+    ctx.beginPath();
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * Math.PI * 2, r = i % 2 ? s * 0.05 : s * 0.1;
+      const px = mx + Math.cos(a) * r, py = my + Math.sin(a) * r;
+      if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py);
+    }
+    ctx.closePath(); ctx.fill();
   });
   const bumpMap = makeCanvasTex('carpet_bump', 256, aniso, [24, 24], false, (ctx, s) => {
     for (let y = 0; y < s; y += 2) for (let x = 0; x < s; x += 2) { const v = 108 + ((x * 29 + y * 53) % 42); ctx.fillStyle = `rgb(${v},${v},${v})`; ctx.fillRect(x, y, 2, 2); }
@@ -157,10 +174,23 @@ export function createHaramMaterials(renderer) {
     goldOrnament.map = g; goldOrnament.color.set('#ffffff'); goldOrnament.needsUpdate = true;
   });
 
+  // alternating dark/cream voussoir bands: the signature look of the Nabawi arcades
+  const ablaqMap = makeCanvasTex('ablaq_bands', 128, aniso, [1, 0.55], true, (ctx, s) => {
+    const bands = 4, bh = s / bands;
+    for (let i = 0; i < bands; i++) {
+      ctx.fillStyle = i % 2 ? '#efe9da' : '#2b2b30';
+      ctx.fillRect(0, i * bh, s, bh);
+      ctx.fillStyle = 'rgba(0,0,0,0.10)';
+      ctx.fillRect(0, i * bh, s, 1.5);
+    }
+  });
   const materials = {
     sahnMarble: buildSahnMarble(aniso),
-    haramCarpet: buildHaramCarpet(aniso, [14, 20], '#ffffff'),
-    rawdahCarpet: buildHaramCarpet(aniso, [4, 4], '#d7e8c8'),
+    ablaqArch: new THREE.MeshStandardMaterial({ map: ablaqMap, roughness: 0.34, metalness: 0.02, envMapIntensity: 0.85 }),
+    haramCarpet: buildHaramCarpet(aniso, [14, 20], '#ffffff', {}, 'haram'),
+    rawdahCarpet: buildHaramCarpet(aniso, [4, 4], '#ffffff', {
+      field: '#2f6b45', fieldAlt: '#276039', edge: '#e8dfc4', line: '#8d2a22', orn: '#d8c99f',
+    }, 'rawdah'),
     columnMarble: new THREE.MeshStandardMaterial({ map: columnMap, roughness: 0.28, metalness: 0.02, envMapIntensity: 1.05 }),
     antiqueBrass,
     goldOrnament,

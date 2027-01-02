@@ -115,6 +115,10 @@ function buildInterior(group, config, mats, colliders) {
     makeInstanced(new THREE.BoxGeometry(1.12, 0.11, 1.12), mats.antiqueBrass, colPos(sy + 0.37)),
     makeInstanced(new THREE.BoxGeometry(1.26, 0.11, 1.26), mats.antiqueBrass, colPos(sy + 0.48)),
     makeInstanced(makePointedArchGeo(topY - sy, thick), mats.columnMarble, arches),
+    // ablaq voussoir ring: a slightly larger striped arch sitting just behind the marble one,
+    // so only the border of alternating dark/cream blocks shows around the arch edge
+    makeInstanced(makePointedArchGeo((topY - sy) * 1.055, thick * 0.8), mats.ablaqArch,
+      arches.map((a) => ({ p: [a.p[0], a.p[1] - 0.01, a.p[2] - 0.07], s: [1.11, 1, 1] }))),
     makeInstanced(new THREE.BoxGeometry(1, 1, 1), mats.antiqueBrass, goldBands, false, true),
     makeInstanced(new THREE.CylinderGeometry(0.03, 0.03, 1, 6), mats.antiqueBrass, chs.map((c) => ({ p: [c.x, (hall.ceilingHeight + c.hangY) / 2, c.z], s: [1, hall.ceilingHeight - c.hangY, 1] })), false, false),
     ...tierMeshes, makeInstanced(new THREE.SphereGeometry(0.085, 8, 6), mats.chandelierGlow, globes, false, false)

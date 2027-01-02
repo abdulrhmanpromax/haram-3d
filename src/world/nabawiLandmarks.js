@@ -94,22 +94,19 @@ function umbrella(group, mats, x, z, spec) {
   collar.position.set(x, spec.baseHeight + 0.05, z);
   const pole = new THREE.Mesh(new THREE.CylinderGeometry(spec.poleRadius, spec.poleRadius * 1.15, poleH, 10), mats.stone);
   pole.position.set(x, spec.baseHeight + poleH / 2, z);
-  const canopy = new THREE.Mesh(new THREE.CylinderGeometry(topR, 0.34, canH, 4, 1, true), mats.canopy);
+  const canopy = new THREE.Mesh(new THREE.CylinderGeometry(topR, 0.34, canH, 12, 1, true), mats.canopy);
   canopy.position.set(x, spec.canopyBottomY + canH / 2, z);
-  canopy.rotation.y = Math.PI / 4;
   canopy.castShadow = true;
-  const under = new THREE.Mesh(new THREE.CylinderGeometry(topR * 0.99, 0.34, canH * 0.98, 4, 1, true), mats.canopyUnder);
+  const under = new THREE.Mesh(new THREE.CylinderGeometry(topR * 0.99, 0.34, canH * 0.98, 12, 1, true), mats.canopyUnder);
   under.position.copy(canopy.position);
-  under.rotation.y = Math.PI / 4;
-  const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.3, topR, 0.26, 4), mats.canopy);
+  const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.3, topR, 0.26, 12), mats.canopy);
   crown.position.set(x, spec.canopyTopY + 0.13, z);
-  crown.rotation.y = Math.PI / 4;
   const lamp = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.26, 0.14, 8), mats.glassWarm);
   lamp.position.set(x, spec.lightY, z);
   const ribs = [];
-  for (let k = 0; k < 4; k++) {
-    const a = Math.PI / 4 + (k * Math.PI) / 2;
-    const rib = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.09, span * 0.52), mats.gold);
+  for (let k = 0; k < 12; k++) {
+    const a = (k * Math.PI * 2) / 12;
+    const rib = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.08, span * 0.52), mats.gold);
     rib.position.set(x + Math.cos(a) * span * 0.26, spec.canopyBottomY + canH * 0.42, z + Math.sin(a) * span * 0.26);
     rib.lookAt(x + Math.cos(a) * span * 0.5, spec.canopyTopY - 0.05, z + Math.sin(a) * span * 0.5);
     rib.rotateX(Math.PI / 2);
