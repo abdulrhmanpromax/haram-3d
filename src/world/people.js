@@ -116,7 +116,9 @@ class Person {
         while (diff > Math.PI) diff -= Math.PI * 2;
         while (diff < -Math.PI) diff += Math.PI * 2;
         this.group.rotation.y += diff * Math.min(1, dt * 3.2);
-        this.walkPhase += dt * 5.2 * (0.7 + this.speed * 0.4);
+        // lock the gait to the ground: one full cycle covers about 1.15 m, so the
+        // feet stop sliding when the walker speeds up or slows down
+        this.walkPhase += (step / 1.15) * Math.PI * 2;
       }
     }
     const target = this.targetFor(t);

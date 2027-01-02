@@ -117,8 +117,8 @@ function buildInterior(group, config, mats, colliders) {
     makeInstanced(makePointedArchGeo(topY - sy, thick), mats.columnMarble, arches),
     // ablaq voussoir ring: a slightly larger striped arch sitting just behind the marble one,
     // so only the border of alternating dark/cream blocks shows around the arch edge
-    makeInstanced(makePointedArchGeo((topY - sy) * 1.055, thick * 0.8), mats.ablaqArch,
-      arches.map((a) => ({ p: [a.p[0], a.p[1] - 0.01, a.p[2] - 0.07], s: [1.11, 1, 1] }))),
+    makeInstanced(makePointedArchGeo((topY - sy) * 1.07, thick * 0.8), mats.ablaqArch,
+      arches.map((a) => ({ p: [a.p[0], a.p[1] - 0.01, a.p[2] - 0.06], s: [1.15, 1, 1] }))),
     makeInstanced(new THREE.BoxGeometry(1, 1, 1), mats.antiqueBrass, goldBands, false, true),
     makeInstanced(new THREE.CylinderGeometry(0.03, 0.03, 1, 6), mats.antiqueBrass, chs.map((c) => ({ p: [c.x, (hall.ceilingHeight + c.hangY) / 2, c.z], s: [1, hall.ceilingHeight - c.hangY, 1] })), false, false),
     ...tierMeshes, makeInstanced(new THREE.SphereGeometry(0.085, 8, 6), mats.chandelierGlow, globes, false, false)
@@ -130,16 +130,39 @@ export function buildHaramArchitecture(config, renderer) {
   const stiles = [], rails = [], springY = haramDetails.interiorGrid.arches.springY;
   for (const w of config.walls) {
     const sx = w.maxX - w.minX, sz = w.maxZ - w.minZ, cx = (w.minX + w.maxX) / 2, cz = (w.minZ + w.maxZ) / 2;
-    addBox(group, [sx, w.height, sz], [cx, w.height / 2, cz], mats.columnMarble);
+    addBox(group, [sx, w.height, sz], [cx, w.height / 2, cz], mats.wallMarble);
     if (w.kind === 'interior') {
-      addBox(group, [sx + 0.11, 1.56, sz + 0.11], [cx, 0.78, cz], mats.walnutWood, false, true);
+      // light marble dado with a dark wood skirting, as in the real hall
+      addBox(group, [sx + 0.11, 1.5, sz + 0.11], [cx, 0.83, cz], mats.wallMarble, false, true);
       addBox(group, [sx + 0.18, 0.22, sz + 0.18], [cx, 0.11, cz], mats.walnutWood, false, true);
       addBox(group, [sx + 0.19, 0.09, sz + 0.19], [cx, 1.59, cz], mats.walnutWood, false, true);
       rails.push({ p: [cx, 1.66, cz], s: [sx + 0.21, 0.045, sz + 0.21] }, { p: [cx, springY + 0.03, cz], s: [sx + 0.1, 0.075, sz + 0.1] });
       const alongZ = sz > sx, span = alongZ ? sz : sx, count = Math.max(2, Math.floor(span / 2.4));
+      const bandH = Math.max(0.8, springY - 1.95);
+      // square Kufic panels (real Nabawi mihrab calligraphy, CC BY-SA 4.0 - see CREDITS.md)
+      const panelN = Math.max(1, Math.floor(span / 4.6));
+      const panelSize = Math.min(1.15, bandH * 0.62);
+      for (let i = 0; i < panelN; i++) {
+        const off = -span / 2 + (i + 0.5) * (span / panelN);
+        const py = 1.95 + bandH * 0.52;
+        [-1, 1].forEach((side) => {
+          const o = side * (alongZ ? sx / 2 + 0.05 : sz / 2 + 0.05);
+          const panel = new THREE.Mesh(new THREE.PlaneGeometry(panelSize, panelSize), mats.calligraphyPanel);
+          if (alongZ) { panel.position.set(cx + o, py, cz + off); panel.rotation.y = side * Math.PI / 2; }
+          else { panel.position.set(cx + off, py, cz + o); panel.rotation.y = side > 0 ? 0 : Math.PI; }
+          group.add(panel);
+        });
+      }
+      [-1, 1].forEach((side) => {
+        const off = side * (alongZ ? sx / 2 + 0.02 : sz / 2 + 0.02);
+        addBox(group,
+          alongZ ? [0.04, bandH, sz + 0.02] : [sx + 0.02, bandH, 0.04],
+          alongZ ? [cx + off, 1.95 + bandH / 2, cz] : [cx, 1.95 + bandH / 2, cz + off],
+          mats.wallTreatment, false, true);
+      });
       for (let i = 0; i <= count; i++) {
         const off = -span / 2 + (i * span) / count;
-        stiles.push(alongZ ? { p: [cx, 0.82, cz + off], s: [sx + 0.18, 1.44, 0.14] } : { p: [cx + off, 0.82, cz], s: [0.14, 1.44, sz + 0.18] });
+        stiles.push(alongZ ? { p: [cx, 0.82, cz + off], s: [sx + 0.17, 1.38, 0.07] } : { p: [cx + off, 0.82, cz], s: [0.07, 1.38, sz + 0.17] });
       }
     } else if (w.kind === 'facade') {
       const iz = w.minZ - 0.06;

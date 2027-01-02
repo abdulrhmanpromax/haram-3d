@@ -73,21 +73,26 @@ export function poseWalkValues(phase, speed = 1, out = new Float32Array(BONE_COU
   const setB = (key, x, y, z) => { const i = I[key] * 3; out[i] = x || 0; out[i + 1] = y || 0; out[i + 2] = z || 0; };
   setB('hips', 0.04, s * 0.09, s * 0.02);
   setB('spine', 0.05 + s * 0.02, -s * 0.06, 0);
-  setB('chest', 0.02, -s * 0.04, 0);
+  setB('chest', 0.02, -s * 0.07, 0);
   setB('neck', -0.06, 0, 0);
-  setB('head', 0, s * 0.04, 0);
+  setB('head', 0, s * 0.06, 0);
   setB('thighL', -swing, 0, 0.03);
   setB('thighR', -swingR, 0, -0.03);
   setB('calfL', Math.max(0, Math.sin(phase + 1.1)) * 0.7 * speed, 0, 0);
   setB('calfR', Math.max(0, Math.sin(phase + Math.PI + 1.1)) * 0.7 * speed, 0, 0);
   setB('footL', 0.2 - Math.max(0, Math.sin(phase + 1.1)) * 0.35, 0, 0);
   setB('footR', 0.2 - Math.max(0, Math.sin(phase + Math.PI + 1.1)) * 0.35, 0, 0);
-  setB('armL', swing * 0.75, 0, -0.1);
-  setB('armR', -swing * 0.75, 0, 0.1);
-  setB('foreL', -0.25 - Math.max(0, swing) * 0.4, 0, 0);
-  setB('foreR', -0.25 - Math.max(0, -swing) * 0.4, 0, 0);
-  setB('handL', -0.1, 0, 0);
-  setB('handR', -0.1, 0, 0);
+  // arms swing against the legs; the elbow folds a little more as the arm comes
+  // forward, and the hand relaxes with a slight lag behind the forearm
+  const armA = swing * 0.85, armB = -swing * 0.85;
+  const fwdL = Math.max(0, armA / Math.max(0.001, stride));
+  const fwdR = Math.max(0, armB / Math.max(0.001, stride));
+  setB('armL', armA, 0, -0.12);
+  setB('armR', armB, 0, 0.12);
+  setB('foreL', -0.22 - fwdL * 0.5, 0, 0);
+  setB('foreR', -0.22 - fwdR * 0.5, 0, 0);
+  setB('handL', -0.08 - fwdL * 0.18, 0, -0.05);
+  setB('handR', -0.08 - fwdR * 0.18, 0, 0.05);
   return out;
 }
 

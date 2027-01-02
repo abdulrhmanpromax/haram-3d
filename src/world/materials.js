@@ -3,6 +3,7 @@ import * as THREE from 'three';
 const texCache = new Map();
 const matCache = new WeakMap();
 const fallbackKey = {};
+let materialsRef = null;
 
 function prepTex(tex, aniso, [rx, ry], isColor = true) {
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
@@ -149,6 +150,88 @@ function buildHaramCarpet(aniso, rep = [16, 24], tint = '#ffffff', pal = {}, tag
   return mat;
 }
 
+function buildWallTreatment(aniso) {
+  // Nabawi interior wall, bottom to top: marble field with tiled panels, a row of
+  // gold calligraphy cartouches, then the wide teal Quran band under the arches.
+  const map = makeCanvasTex('wall_treatment', 512, aniso, [3, 1], true, (ctx, s) => {
+    ctx.fillStyle = '#efe8d8'; ctx.fillRect(0, 0, s, s);
+    // marble field with faint veins
+    for (let i = 0; i < 26; i++) {
+      ctx.strokeStyle = `rgba(206,196,178,${0.1 + (i % 5) * 0.03})`;
+      ctx.lineWidth = 1 + (i % 3) * 0.6;
+      ctx.beginPath();
+      const y0 = (i * 37) % s;
+      ctx.moveTo(0, y0);
+      for (let x = 0; x <= s; x += 32) ctx.lineTo(x, y0 + Math.sin((x + i * 21) * 0.03) * 9);
+      ctx.stroke();
+    }
+    // tiled panels with blue / green borders and a floral centre
+    const panelTop = s * 0.12, panelH = s * 0.44, n = 6, pw = s / n;
+    for (let i = 0; i < n; i++) {
+      const x = i * pw + 8, w = pw - 16;
+      ctx.fillStyle = i % 2 ? '#3f6fa8' : '#5f8f52';
+      ctx.fillRect(x, panelTop, w, panelH);
+      ctx.fillStyle = '#f3efe2';
+      ctx.fillRect(x + 5, panelTop + 5, w - 10, panelH - 10);
+      ctx.strokeStyle = i % 2 ? '#3f6fa8' : '#5f8f52';
+      ctx.lineWidth = 2;
+      for (let k = 0; k < 5; k++) {
+        const cy = panelTop + 18 + k * (panelH - 30) / 4;
+        ctx.beginPath();
+        ctx.arc(x + w / 2, cy, 6, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(x + 12, cy); ctx.lineTo(x + w - 12, cy);
+        ctx.stroke();
+      }
+    }
+    // cartouche row: purely geometric arabesque (eight-point stars and lozenges), no lettering
+    const cTop = s * 0.6, cH = s * 0.16;
+    const star = (cx, cy, r, fill) => {
+      ctx.beginPath();
+      for (let k = 0; k < 16; k++) {
+        const a = (k / 16) * Math.PI * 2 - Math.PI / 2;
+        const rr = k % 2 ? r * 0.46 : r;
+        const px = cx + Math.cos(a) * rr, py = cy + Math.sin(a) * rr;
+        if (k) ctx.lineTo(px, py); else ctx.moveTo(px, py);
+      }
+      ctx.closePath();
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      ctx.strokeStyle = '#d8b45e'; ctx.lineWidth = 2.4; ctx.stroke();
+    };
+    for (let i = 0; i < 5; i++) {
+      const x = i * (s / 5) + 14, w = s / 5 - 28;
+      ctx.fillStyle = '#6d2b23';
+      ctx.fillRect(x, cTop, w, cH);
+      ctx.strokeStyle = '#d8b45e'; ctx.lineWidth = 3;
+      ctx.strokeRect(x, cTop, w, cH);
+      star(x + w / 2, cTop + cH / 2, cH * 0.36);
+      ctx.strokeStyle = 'rgba(216,180,94,0.55)'; ctx.lineWidth = 1.6;
+      for (let k = 0; k < 3; k++) {
+        const lx = x + 14 + k * (w - 28) / 3, ly = cTop + cH - 8;
+        ctx.beginPath(); ctx.moveTo(lx, cTop + 8); ctx.lineTo(lx + (w - 28) / 6, cTop + cH - 8); ctx.stroke();
+      }
+    }
+    // teal band with an interlaced geometric border and stars (no calligraphy)
+    const bTop = s * 0.8, bH = s * 0.2;
+    ctx.fillStyle = '#2f7f72'; ctx.fillRect(0, bTop, s, bH);
+    ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fillRect(0, bTop, s, bH * 0.16);
+    ctx.strokeStyle = '#d8b45e'; ctx.lineWidth = 3;
+    ctx.strokeRect(0, bTop + 2, s, bH - 4);
+    ctx.strokeStyle = 'rgba(242,223,168,0.85)'; ctx.lineWidth = 2;
+    const step = s / 24;
+    for (let i = 0; i <= 24; i++) {
+      const x = i * step;
+      ctx.beginPath();
+      ctx.moveTo(x, bTop + bH * 0.3); ctx.lineTo(x + step / 2, bTop + bH * 0.5);
+      ctx.lineTo(x, bTop + bH * 0.7); ctx.lineTo(x - step / 2, bTop + bH * 0.5);
+      ctx.closePath(); ctx.stroke();
+    }
+    for (let i = 0; i < 12; i++) star((i + 0.5) * (s / 12), bTop + bH * 0.5, bH * 0.13);
+  });
+  return new THREE.MeshStandardMaterial({ map, roughness: 0.62, metalness: 0.04, envMapIntensity: 0.9 });
+}
+
 export function createHaramMaterials(renderer) {
   const key = renderer || fallbackKey;
   if (matCache.has(key)) return matCache.get(key);
@@ -175,18 +258,28 @@ export function createHaramMaterials(renderer) {
   });
 
   // alternating dark/cream voussoir bands: the signature look of the Nabawi arcades
-  const ablaqMap = makeCanvasTex('ablaq_bands', 128, aniso, [1, 0.55], true, (ctx, s) => {
+  const ablaqMap = makeCanvasTex('ablaq_bands', 128, aniso, [1, 1.6], true, (ctx, s) => {
     const bands = 4, bh = s / bands;
     for (let i = 0; i < bands; i++) {
-      ctx.fillStyle = i % 2 ? '#efe9da' : '#2b2b30';
+      ctx.fillStyle = i % 2 ? '#f2ecdc' : '#17171a';
       ctx.fillRect(0, i * bh, s, bh);
       ctx.fillStyle = 'rgba(0,0,0,0.10)';
       ctx.fillRect(0, i * bh, s, 1.5);
     }
   });
+  loadOptionalTex('./textures/calligraphy_kufic_tawbah.png', aniso, [1, 1], true).then((tex) => {
+    if (!tex) return;
+    tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
+    materialsRef.calligraphyPanel.map = tex;
+    materialsRef.calligraphyPanel.color.set('#ffffff');
+    materialsRef.calligraphyPanel.needsUpdate = true;
+  });
   const materials = {
     sahnMarble: buildSahnMarble(aniso),
     ablaqArch: new THREE.MeshStandardMaterial({ map: ablaqMap, roughness: 0.34, metalness: 0.02, envMapIntensity: 0.85 }),
+    wallTreatment: buildWallTreatment(aniso),
+    wallMarble: new THREE.MeshStandardMaterial({ map: columnMap, roughness: 0.34, metalness: 0.02, envMapIntensity: 1.0 }),
+    calligraphyPanel: new THREE.MeshStandardMaterial({ color: '#d9b972', roughness: 0.5, metalness: 0.18, envMapIntensity: 0.8 }),
     haramCarpet: buildHaramCarpet(aniso, [14, 20], '#ffffff', {}, 'haram'),
     rawdahCarpet: buildHaramCarpet(aniso, [4, 4], '#ffffff', {
       field: '#2f6b45', fieldAlt: '#276039', edge: '#e8dfc4', line: '#8d2a22', orn: '#d8c99f',
@@ -197,6 +290,53 @@ export function createHaramMaterials(renderer) {
     walnutWood: new THREE.MeshStandardMaterial({ map: woodMap, bumpMap: woodMap, bumpScale: 0.008, roughness: 0.44, metalness: 0.04, envMapIntensity: 0.72 }),
     chandelierGlow: new THREE.MeshStandardMaterial({ color: '#fff4da', emissive: '#ffbe63', emissiveIntensity: 1.0, roughness: 0.18, metalness: 0.04, envMapIntensity: 0.6 }),
   };
+  // Real PBR sets (ambientCG, CC0 - see CREDITS.md): cream marble columns, white marble floor,
+  // honey wood joinery. They replace the painted-in-canvas stand-ins when they load.
+  Promise.all([
+    loadOptionalTex('./textures/marble_column_color.jpg', aniso, [3, 4], true),
+    loadOptionalTex('./textures/marble_column_normal.jpg', aniso, [3, 4], false),
+    loadOptionalTex('./textures/marble_column_rough.jpg', aniso, [3, 4], false),
+  ]).then(([c, n, r]) => {
+    const m = materials.columnMarble;
+    if (c) { m.map = c; m.color.set('#ffffff'); }
+    if (n) m.normalMap = n;
+    if (r) { m.roughnessMap = r; m.roughness = 1; }
+    if (c || n || r) m.needsUpdate = true;
+  });
+  Promise.all([
+    loadOptionalTex('./textures/marble_floor_color.jpg', aniso, [16, 4], true),
+    loadOptionalTex('./textures/marble_floor_normal.jpg', aniso, [16, 4], false),
+    loadOptionalTex('./textures/marble_floor_rough.jpg', aniso, [16, 4], false),
+  ]).then(([c, n, r]) => {
+    const m = materials.wallMarble;
+    if (c) { m.map = c; m.color.set('#ffffff'); }
+    if (n) m.normalMap = n;
+    if (r) { m.roughnessMap = r; m.roughness = 1; }
+    if (c || n || r) m.needsUpdate = true;
+  });
+  Promise.all([
+    loadOptionalTex('./textures/marble_floor_color.jpg', aniso, [6, 6], true),
+    loadOptionalTex('./textures/marble_floor_normal.jpg', aniso, [6, 6], false),
+    loadOptionalTex('./textures/marble_floor_rough.jpg', aniso, [6, 6], false),
+  ]).then(([c, n, r]) => {
+    const m = materials.sahnMarble;
+    if (c) { m.map = c; m.color.set('#ffffff'); }
+    if (n) { m.normalMap = n; m.bumpMap = null; }
+    if (r) { m.roughnessMap = r; m.roughness = 1; }
+    if (c || n || r) m.needsUpdate = true;
+  });
+  Promise.all([
+    loadOptionalTex('./textures/wood_color.jpg', aniso, [1, 2], true),
+    loadOptionalTex('./textures/wood_normal.jpg', aniso, [1, 2], false),
+    loadOptionalTex('./textures/wood_rough.jpg', aniso, [1, 2], false),
+  ]).then(([c, n, r]) => {
+    const m = materials.walnutWood;
+    if (c) { m.map = c; m.color.set('#ffffff'); }
+    if (n) { m.normalMap = n; m.bumpMap = null; }
+    if (r) { m.roughnessMap = r; m.roughness = 1; }
+    if (c || n || r) m.needsUpdate = true;
+  });
+  materialsRef = materials;
   matCache.set(key, materials);
   return materials;
 }
